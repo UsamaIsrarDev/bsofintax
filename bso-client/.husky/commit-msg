@@ -1,0 +1,1 @@
+cd bso-client && npx --no -- commitlint --edit "$1"
