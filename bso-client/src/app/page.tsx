@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { CtaBanner } from "@/components/cta-banner";
+import { CategoryIcon } from "@/components/icons";
+import { GeometricPattern, HeroIllustration } from "@/components/illustrations";
 import { Faq } from "@/components/faq";
 import { categories, faqs } from "@/lib/services";
 import { site } from "@/lib/site";
@@ -62,26 +64,32 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <aside
-          aria-labelledby="dates-heading"
-          className="self-center rounded-sm border border-line bg-white p-6"
-        >
-          <h2 id="dates-heading" className="font-serif text-xl">
-            Coming up on the tax calendar
-          </h2>
-          <ol className="mt-4 divide-y divide-line">
-            {dates.map((d) => (
-              <li key={d.month + d.day} className="flex gap-4 py-4">
-                <div className="w-16 shrink-0 text-center">
-                  <p className="font-serif text-3xl leading-none">{d.day}</p>
-                  <p className="mt-1 text-xs text-muted">{d.month}</p>
-                </div>
-                <p className="text-sm leading-relaxed text-muted">{d.text}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-2 text-xs text-muted">Illustrative dates. Always check GOV.UK.</p>
-        </aside>
+        <div className="self-center">
+          <HeroIllustration
+            title="City skyline with a rising bar chart"
+            className="w-full rounded-sm"
+          />
+          <aside
+            aria-labelledby="dates-heading"
+            className="relative mx-4 -mt-6 rounded-sm border border-line bg-white p-6 shadow-lg"
+          >
+            <h2 id="dates-heading" className="font-serif text-xl">
+              Coming up on the tax calendar
+            </h2>
+            <ol className="mt-4 divide-y divide-line">
+              {dates.map((d) => (
+                <li key={d.month + d.day} className="flex gap-4 py-4">
+                  <div className="w-16 shrink-0 text-center">
+                    <p className="font-serif text-3xl leading-none">{d.day}</p>
+                    <p className="mt-1 text-xs text-muted">{d.month}</p>
+                  </div>
+                  <p className="text-sm leading-relaxed text-muted">{d.text}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-2 text-xs text-muted">Illustrative dates. Always check GOV.UK.</p>
+          </aside>
+        </div>
       </section>
 
       <section className="border-y border-line bg-white">
@@ -94,8 +102,11 @@ export default function HomePage() {
             {lead.map((c) => (
               <li key={c.slug} className="border-t border-line">
                 <Link href={`/services/${c.slug}`} className="group block py-6">
-                  <p className="flex items-baseline justify-between font-serif text-2xl group-hover:text-teal-deep">
-                    {c.title}
+                  <p className="flex items-center justify-between font-serif text-2xl group-hover:text-teal-deep">
+                    <span className="flex items-center gap-3">
+                      <CategoryIcon slug={c.slug} className="h-7 w-7 text-teal" />
+                      {c.title}
+                    </span>
                     {c.services.length > 0 && (
                       <span className="font-sans text-xs text-muted">
                         {c.services.length} services
@@ -110,8 +121,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-ink text-white">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-[1fr_1fr]">
+      <section className="relative overflow-hidden bg-ink text-white">
+        <GeometricPattern
+          id="home-geo"
+          className="absolute inset-0 h-full w-full text-brass opacity-[0.12]"
+        />
+        <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-[1fr_1fr]">
           <div>
             <p className="text-sm text-brass">Our difference</p>
             <h2 className="mt-2 font-serif text-4xl leading-tight text-balance">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBanner } from "@/components/cta-banner";
+import { CategoryIcon } from "@/components/icons";
 import { Faq } from "@/components/faq";
 import { categories, getService } from "@/lib/services";
 
@@ -37,7 +38,10 @@ export default async function ServicePage({ params }: Props) {
           </Link>{" "}
           / {service.title}
         </nav>
-        <h1 className="mt-4 font-serif text-5xl tracking-tight">{service.title}</h1>
+        <div className="mt-6 flex h-14 w-14 items-center justify-center rounded-sm bg-teal-deep text-white">
+          <CategoryIcon slug={category.slug} className="h-8 w-8" />
+        </div>
+        <h1 className="mt-5 font-serif text-5xl tracking-tight">{service.title}</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{service.summary}</p>
 
         <div className="mt-14 grid gap-12 md:grid-cols-[1.4fr_1fr]">

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { CategoryIcon } from "@/components/icons";
+import { LogoMark } from "@/components/logo";
 import { getCategory } from "@/lib/services";
 import { nav, site } from "@/lib/site";
 
@@ -59,7 +61,11 @@ export function SiteHeader() {
       className="relative z-20 border-b border-line bg-paper"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <Link href="/" className="font-serif text-xl font-semibold tracking-tight">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 font-serif text-xl font-semibold tracking-tight"
+        >
+          <LogoMark className="h-8 w-8" />
           {site.name}
         </Link>
 
@@ -126,8 +132,9 @@ export function SiteHeader() {
                     <div key={c.slug}>
                       <Link
                         href={`/services/${c.slug}`}
-                        className="font-serif text-lg hover:text-teal-deep"
+                        className="flex items-center gap-2 font-serif text-lg hover:text-teal-deep"
                       >
+                        <CategoryIcon slug={c.slug} className="h-5 w-5 text-teal" />
                         {c.title}
                       </Link>
                       {c.services.length > 0 ? (

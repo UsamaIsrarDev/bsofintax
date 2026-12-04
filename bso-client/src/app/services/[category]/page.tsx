@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBanner } from "@/components/cta-banner";
+import { CategoryIcon } from "@/components/icons";
 import { categories, getCategory } from "@/lib/services";
 
 type Props = { params: Promise<{ category: string }> };
@@ -28,7 +29,10 @@ export default async function CategoryPage({ params }: Props) {
           </Link>{" "}
           / {category.title}
         </nav>
-        <h1 className="mt-4 font-serif text-5xl tracking-tight">{category.title}</h1>
+        <div className="mt-6 flex h-14 w-14 items-center justify-center rounded-sm bg-teal-deep text-white">
+          <CategoryIcon slug={category.slug} className="h-8 w-8" />
+        </div>
+        <h1 className="mt-5 font-serif text-5xl tracking-tight">{category.title}</h1>
         <p className="mt-3 font-serif text-2xl text-teal-deep">{category.tagline}</p>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{category.summary}</p>
 
