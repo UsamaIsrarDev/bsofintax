@@ -9,7 +9,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
               +
             </span>
           </summary>
-          <p className="mt-3 max-w-2xl leading-relaxed text-muted">{item.a}</p>
+          <p className="faq-answer mt-3 max-w-2xl leading-relaxed text-muted">{item.a}</p>
         </details>
       ))}
     </div>

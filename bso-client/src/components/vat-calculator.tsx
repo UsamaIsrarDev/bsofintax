@@ -21,7 +21,7 @@ export function VatCalculator() {
   const gross = !valid ? 0 : mode === "net" ? value * (1 + rate) : value;
   const vat = gross - net;
 
-  const field = "mt-1 w-full rounded-sm border border-line bg-white px-3 py-2";
+  const field = "form-field mt-1 w-full rounded-sm border border-line bg-white px-3 py-2";
 
   return (
     <div className="grid gap-8 md:grid-cols-2">
@@ -59,19 +59,23 @@ export function VatCalculator() {
           </div>
         </fieldset>
       </div>
-      <dl aria-live="polite" className="rounded-sm bg-ink p-6 text-white">
+      <dl aria-live="polite" className="result-panel rounded-sm bg-ink p-6 text-white">
         {[
           ["Net", net],
           ["VAT", vat],
         ].map(([label, n]) => (
           <div key={label as string} className="flex justify-between border-b border-white/15 py-3">
             <dt className="text-white/70">{label as string}</dt>
-            <dd>{valid ? gbp.format(n as number) : "-"}</dd>
+            <dd key={valid ? String(n) : "none"} className="num-pop">
+              {valid ? gbp.format(n as number) : "-"}
+            </dd>
           </div>
         ))}
         <div className="flex justify-between pt-4 font-serif text-2xl">
           <dt>Gross</dt>
-          <dd>{valid ? gbp.format(gross) : "-"}</dd>
+          <dd key={valid ? String(gross) : "none"} className="num-pop">
+            {valid ? gbp.format(gross) : "-"}
+          </dd>
         </div>
         {!valid && <p className="mt-3 text-sm text-brass">Enter a valid amount.</p>}
       </dl>

@@ -249,4 +249,24 @@ export const faqs = [
     q: "Can you work alongside my existing software?",
     a: "Yes. We support the common cloud accounting platforms and can advise if a switch would help.",
   },
+  {
+    q: "What kinds of clients do you work with?",
+    a: "Sole traders, landlords, contractors, owner-managed companies, startups and overseas founders. Property, construction, IT and import and export businesses are common.",
+  },
+  {
+    q: "Do you deal with HMRC and Companies House for me?",
+    a: "Yes. With your authority we correspond with HMRC and file at Companies House, and we send you a summary of anything that needs your attention.",
+  },
+  {
+    q: "How do you keep my information secure?",
+    a: "We share documents through secure channels, limit access to the people who need it and use modern, supported software for records and filings.",
+  },
+  {
+    q: "What does Islamic finance support include?",
+    a: "We help calculate zakat from your actual figures and keep clear records. Religious rulings stay with your own scholar.",
+  },
+  {
+    q: "What happens if I have missed a deadline?",
+    a: "Tell us as early as possible. We will assess the position, file what is outstanding and deal with any penalty notices.",
+  },
 ];

@@ -25,7 +25,7 @@ export function HeroIllustration({ title, ...props }: Props) {
     <svg viewBox="0 0 560 440" role="img" aria-label={title} {...props}>
       <defs>
         <pattern id="hero-win" width="14" height="18" patternUnits="userSpaceOnUse">
-          <rect x="4" y="5" width="6" height="8" fill="#7fd0c0" opacity="0.28" />
+          <rect x="4" y="5" width="6" height="8" fill="var(--glow)" opacity="0.28" />
         </pattern>
       </defs>
       <rect width="560" height="440" rx="6" fill="#10243a" />
@@ -49,7 +49,7 @@ export function HeroIllustration({ title, ...props }: Props) {
       ))}
       <rect y="350" width="560" height="90" fill="#0b1b2c" />
       {bars.map(([x, h]) => (
-        <rect key={x} x={x} y={420 - h} width="44" height={h} rx="4" fill="#17806d" />
+        <rect key={x} x={x} y={420 - h} width="44" height={h} rx="4" fill="var(--teal)" />
       ))}
       <polyline
         points="92,365 172,343 252,350 332,312 412,276 486,226"
@@ -78,7 +78,7 @@ export function HeroIllustration({ title, ...props }: Props) {
 export function LedgerIllustration({ title, ...props }: Props) {
   return (
     <svg viewBox="0 0 480 360" role="img" aria-label={title} {...props}>
-      <rect width="480" height="360" rx="6" fill="#e3ece8" />
+      <rect width="480" height="360" rx="6" fill="var(--tint)" />
       <rect
         x="92"
         y="46"
@@ -94,18 +94,18 @@ export function LedgerIllustration({ title, ...props }: Props) {
       {[96, 118, 140].map((y) => (
         <g key={y}>
           <rect x="150" y={y} width="120" height="6" rx="3" fill="#d9dfdc" />
-          <rect x="300" y={y} width="48" height="6" rx="3" fill="#17806d" opacity="0.7" />
+          <rect x="300" y={y} width="48" height="6" rx="3" fill="var(--teal)" opacity="0.7" />
         </g>
       ))}
       <path d="M150 262V176" stroke="#d9dfdc" />
-      <rect x="156" y="226" width="26" height="36" rx="3" fill="#17806d" opacity="0.5" />
-      <rect x="190" y="204" width="26" height="58" rx="3" fill="#17806d" opacity="0.75" />
-      <rect x="224" y="188" width="26" height="74" rx="3" fill="#17806d" />
+      <rect x="156" y="226" width="26" height="36" rx="3" fill="var(--teal)" opacity="0.5" />
+      <rect x="190" y="204" width="26" height="58" rx="3" fill="var(--teal)" opacity="0.75" />
+      <rect x="224" y="188" width="26" height="74" rx="3" fill="var(--teal)" />
       <rect x="258" y="212" width="26" height="50" rx="3" fill="#b8893b" />
       <path d="M150 262h196" stroke="#10243a" strokeWidth="1.5" />
       <rect x="150" y="284" width="196" height="6" rx="3" fill="#d9dfdc" />
       <rect x="326" y="168" width="112" height="152" rx="12" fill="#10243a" />
-      <rect x="340" y="182" width="84" height="30" rx="5" fill="#7fd0c0" />
+      <rect x="340" y="182" width="84" height="30" rx="5" fill="var(--glow)" />
       <rect x="388" y="192" width="26" height="6" rx="3" fill="#10243a" />
       {[0, 1, 2].flatMap((r) =>
         [0, 1, 2].map((c) => (

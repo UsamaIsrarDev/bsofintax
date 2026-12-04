@@ -1,12 +1,15 @@
 import Link from "next/link";
+import { ColorSwitcher } from "@/components/color-switcher";
 import { LogoMark } from "@/components/logo";
+import { StyleSwitcher } from "@/components/style-switcher";
+import { footerBlurb } from "@/lib/content";
 import { categories } from "@/lib/services";
-import { site } from "@/lib/site";
+import { contact, site } from "@/lib/site";
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-ink text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <p className="flex items-center gap-3 font-serif text-2xl">
             <LogoMark className="h-9 w-9" />
@@ -15,6 +18,9 @@ export function SiteFooter() {
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
             {site.tagline}, serving clients in {site.area}.
           </p>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">{footerBlurb}</p>
+          <StyleSwitcher />
+          <ColorSwitcher />
         </div>
         <div>
           <p className="text-sm font-medium">Services</p>
@@ -42,15 +48,42 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/services" className="hover:text-white">
+                All services
+              </Link>
+            </li>
+            <li>
               <Link href="/tools/vat-calculator" className="hover:text-white">
                 VAT calculator
               </Link>
             </li>
           </ul>
         </div>
+        <div>
+          <p className="text-sm font-medium">Get in touch</p>
+          <ul className="mt-3 space-y-2 text-sm text-white/70">
+            <li>
+              <a href={`mailto:${contact.email}`} className="hover:text-white">
+                {contact.email}
+              </a>
+            </li>
+            <li>
+              <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`} className="hover:text-white">
+                {contact.phone}
+              </a>
+            </li>
+            <li>{contact.address.join(", ")}</li>
+            {contact.hours.map((h) => (
+              <li key={h.days}>
+                {h.days}: {h.time}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <div className="border-t border-white/15 px-5 py-5 text-center text-xs text-white/60">
-        Demonstration website with placeholder content. Not a live service of BSO Fintax.
+        Demonstration website with placeholder content. Not a live service of BSO Fintax. Content is
+        general information and not personal advice.
       </div>
     </footer>
   );
