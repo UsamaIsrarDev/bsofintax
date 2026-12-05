@@ -1,4 +1,30 @@
+import Image from "next/image";
 import type { SVGProps } from "react";
+
+/**
+ * Full BSO Fintax logo (mark + wordmark + "Chartered Certified Accountants").
+ * Size it by height only (e.g. `h-9 sm:h-11`): width follows the 1024:227 ratio automatically,
+ * so it scales cleanly at every breakpoint without distortion.
+ */
+export function Logo({
+  className = "",
+  priority = false,
+}: {
+  className?: string;
+  priority?: boolean;
+}) {
+  return (
+    <Image
+      src="/brand/bso-fintax-logo.png"
+      alt="BSO Fintax, Chartered Certified Accountants"
+      width={1024}
+      height={227}
+      priority={priority}
+      sizes="(min-width: 1024px) 200px, 160px"
+      className={`w-auto select-none ${className}`}
+    />
+  );
+}
 
 export function LogoMark(props: SVGProps<SVGSVGElement>) {
   return (

@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { CategoryIcon } from "@/components/icons";
-import { LogoMark } from "@/components/logo";
+import { Logo } from "@/components/logo";
 import { useHeaderMenus } from "@/hooks/use-header-menus";
 import { megaColumns as columns } from "@/lib/header";
 import { getCategory } from "@/lib/services";
-import { nav, site } from "@/lib/site";
+import { bookingHref, nav, site } from "@/lib/site";
 
 const cta = "rounded-sm bg-teal-deep px-4 py-2 text-sm font-medium text-white hover:bg-ink";
 const links = nav.filter((item) => item.label !== "Services");
@@ -69,12 +69,8 @@ export function AdvancedHeader() {
           scrolled ? "py-2.5" : "py-4"
         }`}
       >
-        <Link
-          href="/"
-          className="flex items-center gap-2.5 font-serif text-xl font-semibold tracking-tight"
-        >
-          <LogoMark className="h-8 w-8" />
-          {site.name}
+        <Link href="/" aria-label={`${site.name} home`} className="flex shrink-0 items-center">
+          <Logo priority className="h-8 sm:h-10" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-7 text-sm lg:flex">
@@ -113,7 +109,7 @@ export function AdvancedHeader() {
               {item.label}
             </Link>
           ))}
-          <Link href="/contact" className={cta}>
+          <Link href={bookingHref} className={cta}>
             Book a consultation
           </Link>
         </nav>
@@ -242,7 +238,7 @@ export function AdvancedHeader() {
               {item.label}
             </Link>
           ))}
-          <Link href="/contact" className={`${cta} mt-4 block text-center`}>
+          <Link href={bookingHref} className={`${cta} mt-4 block text-center`}>
             Book a consultation
           </Link>
         </nav>

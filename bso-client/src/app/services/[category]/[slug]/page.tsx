@@ -6,6 +6,7 @@ import { CategoryIcon, CheckIcon } from "@/components/icons";
 import { Faq } from "@/components/faq";
 import { Reveal } from "@/components/reveal";
 import { categories, getService } from "@/lib/services";
+import { bookingHref } from "@/lib/site";
 import {
   commonServiceFaqs,
   getCategoryDetail,
@@ -115,7 +116,7 @@ export default async function ServicePage({ params }: Props) {
                   what it costs.
                 </p>
                 <Link
-                  href="/contact"
+                  href={bookingHref}
                   className="mt-5 inline-block rounded-sm bg-teal-bright px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-white"
                 >
                   Book a consultation

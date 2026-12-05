@@ -17,6 +17,20 @@ export const contact = {
   responseTime: "We reply to every enquiry within one working day.",
 };
 
+// Placeholder profile links. The firm replaces these with its own; remove an entry to hide it.
+export const socials = [
+  { id: "linkedin", name: "LinkedIn", href: "https://www.linkedin.com/company/bso-fintax" },
+  { id: "facebook", name: "Facebook", href: "https://www.facebook.com/bsofintax" },
+  { id: "x", name: "X", href: "https://x.com/bsofintax" },
+  { id: "instagram", name: "Instagram", href: "https://www.instagram.com/bsofintax" },
+] as const;
+
+/** Where every "Book a consultation" style button points. */
+export const bookingHref = "/book-an-appointment";
+
+/** The free 30-minute consultation has its own page and its own booking email. */
+export const freeConsultationHref = "/book-free-consultation";
+
 export const nav = [
   { label: "Services", href: "/services" },
   { label: "Islamic Finance", href: "/services/islamic-finance" },

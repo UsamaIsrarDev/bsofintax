@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { LogoMark } from "@/components/logo";
+import { Logo } from "@/components/logo";
 import { useHeaderMenus } from "@/hooks/use-header-menus";
 import { classicNav, serviceCategories, topBar } from "@/lib/header";
-import { site } from "@/lib/site";
+import { freeConsultationHref, site } from "@/lib/site";
 
 /**
  * Simple style: a classic brochure-site header. A thin contact bar sits above a plain white row
@@ -36,9 +36,8 @@ export function SimpleHeader() {
 
       <div className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-          <Link href="/" className="flex items-center gap-2.5 font-serif text-xl font-semibold">
-            <LogoMark className="h-9 w-9" />
-            {site.name}
+          <Link href="/" aria-label={`${site.name} home`} className="flex shrink-0 items-center">
+            <Logo priority className="h-9 sm:h-11" />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
@@ -81,7 +80,7 @@ export function SimpleHeader() {
           </nav>
 
           <Link
-            href="/contact"
+            href={freeConsultationHref}
             className="hidden rounded-sm bg-brass px-5 py-2.5 text-sm font-medium text-ink hover:bg-ink hover:text-white lg:inline-block"
           >
             {topBar.note}
@@ -125,7 +124,7 @@ export function SimpleHeader() {
               ))}
             </ul>
             <Link
-              href="/contact"
+              href={freeConsultationHref}
               className="mt-4 block rounded-sm bg-brass px-4 py-3 text-center font-medium text-ink"
             >
               {topBar.note}

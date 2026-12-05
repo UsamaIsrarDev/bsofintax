@@ -3,6 +3,7 @@ import { CtaBanner } from "@/components/cta-banner";
 import { CheckIcon, MessageIcon, PersonIcon, ScaleIcon } from "@/components/icons";
 import { LedgerIllustration } from "@/components/illustrations";
 import { Reveal } from "@/components/reveal";
+import { valueIllustrations } from "@/components/section-illustrations";
 import { aboutValues, commitments, credentials, story, team } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -67,10 +68,12 @@ export default function AboutPage() {
         <ul className="mt-10 grid gap-10 md:grid-cols-3">
           {aboutValues.map(({ title, text }, i) => {
             const Icon = valueIcons[i] ?? MessageIcon;
+            const Art = valueIllustrations[i];
             return (
               <li key={title}>
                 <Reveal delay={i * 120}>
                   <div className="lift border-t-2 border-teal pt-5">
+                    {Art ? <Art className="mb-5 w-full rounded-sm" /> : null}
                     <Icon className="h-8 w-8 text-teal-deep" />
                     <h3 className="mt-3 font-serif text-2xl">{title}</h3>
                     <p className="mt-2 leading-relaxed text-muted">{text}</p>

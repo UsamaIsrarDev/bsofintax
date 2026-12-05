@@ -5,6 +5,11 @@ import { useEffect, useRef, useState } from "react";
 import { CtaBanner } from "@/components/cta-banner";
 import { ArrowIcon, CategoryIcon, CheckIcon } from "@/components/icons";
 import { GeometricPattern } from "@/components/illustrations";
+import {
+  WhyIllustration,
+  howWeWorkIllustrations,
+  whyIllustrations,
+} from "@/components/section-illustrations";
 import { Faq } from "@/components/faq";
 import { Reveal } from "@/components/reveal";
 import { useCountUp } from "@/hooks/use-count-up";
@@ -12,7 +17,7 @@ import { useInView } from "@/hooks/use-in-view";
 import { useSiteStyle } from "@/hooks/use-site-style";
 import { keyDates, sectors, trustPoints, whyUs } from "@/lib/content";
 import { categories, faqs } from "@/lib/services";
-import { site } from "@/lib/site";
+import { bookingHref, site } from "@/lib/site";
 
 /* ------------------------------------------------------------------ */
 /* Data                                                                */
@@ -167,7 +172,7 @@ function Hero() {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/contact"
+              href={bookingHref}
               className="group inline-flex items-center gap-2 rounded-md bg-teal-deep px-6 py-3.5 font-medium text-white transition hover:bg-teal"
             >
               Book a consultation
@@ -497,27 +502,38 @@ function WhyUs() {
   return (
     <section className="border-y border-line bg-white">
       <div className="mx-auto max-w-6xl px-5 py-24">
-        <Reveal>
-          <p className="text-sm font-medium tracking-widest text-teal uppercase">Why {site.name}</p>
-          <h2 className="mt-3 max-w-2xl font-serif text-4xl leading-tight text-balance md:text-5xl">
-            An accountant who feels like part of your team.
-          </h2>
-          <p className="mt-5 max-w-2xl leading-relaxed text-muted">
-            Good accountancy is partly technical and partly about how it feels to work with. This is
-            what you can expect from us from the first call onwards.
-          </p>
-        </Reveal>
+        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+          <Reveal>
+            <p className="text-sm font-medium tracking-widest text-teal uppercase">
+              Why {site.name}
+            </p>
+            <h2 className="mt-3 max-w-2xl font-serif text-4xl leading-tight text-balance md:text-5xl">
+              An accountant who feels like part of your team.
+            </h2>
+            <p className="mt-5 max-w-2xl leading-relaxed text-muted">
+              Good accountancy is partly technical and partly about how it feels to work with. This
+              is what you can expect from us from the first call onwards.
+            </p>
+          </Reveal>
+          <Reveal delay={120}>
+            <WhyIllustration className="drift w-full rounded-sm" />
+          </Reveal>
+        </div>
         <ul className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-          {whyUs.map((item, n) => (
-            <li key={item.title}>
-              <Reveal delay={(n % 3) * 100}>
-                <div className="lift border-t-2 border-teal pt-5">
-                  <h3 className="font-serif text-2xl">{item.title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted">{item.text}</p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
+          {whyUs.map((item, n) => {
+            const Spot = whyIllustrations[n];
+            return (
+              <li key={item.title}>
+                <Reveal delay={(n % 3) * 100}>
+                  <div className="lift border-t-2 border-teal pt-5">
+                    {Spot ? <Spot className="mb-5 w-full rounded-sm" /> : null}
+                    <h3 className="font-serif text-2xl">{item.title}</h3>
+                    <p className="mt-2 leading-relaxed text-muted">{item.text}</p>
+                  </div>
+                </Reveal>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
@@ -680,17 +696,21 @@ export default function HomePage() {
             aria-hidden
             className="absolute top-7 right-[16%] left-[16%] hidden h-px bg-gradient-to-r from-teal via-brass to-teal md:block"
           />
-          {steps.map((s, n) => (
-            <li key={s.title}>
-              <Reveal delay={n * 150} className="text-center">
-                <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-teal-deep font-serif text-2xl text-white shadow-lg ring-8 shadow-teal/30 ring-paper">
-                  {n + 1}
-                </div>
-                <h3 className="mt-5 font-serif text-2xl">{s.title}</h3>
-                <p className="mx-auto mt-2 max-w-xs leading-relaxed text-muted">{s.text}</p>
-              </Reveal>
-            </li>
-          ))}
+          {steps.map((s, n) => {
+            const StepArt = howWeWorkIllustrations[n];
+            return (
+              <li key={s.title}>
+                <Reveal delay={n * 150} className="text-center">
+                  <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-teal-deep font-serif text-2xl text-white shadow-lg ring-8 shadow-teal/30 ring-paper">
+                    {n + 1}
+                  </div>
+                  <h3 className="mt-5 font-serif text-2xl">{s.title}</h3>
+                  <p className="mx-auto mt-2 max-w-xs leading-relaxed text-muted">{s.text}</p>
+                  {StepArt ? <StepArt className="mx-auto mt-6 w-full max-w-xs rounded-sm" /> : null}
+                </Reveal>
+              </li>
+            );
+          })}
         </ol>
       </section>
 

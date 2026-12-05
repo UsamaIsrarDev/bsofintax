@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { CategoryIcon } from "@/components/icons";
-import { LogoMark } from "@/components/logo";
+import { Logo } from "@/components/logo";
 import { useHeaderMenus } from "@/hooks/use-header-menus";
 import { serviceCategories } from "@/lib/header";
-import { nav, site } from "@/lib/site";
+import { bookingHref, nav, site } from "@/lib/site";
 
 const links = nav.filter((item) => item.label !== "Services");
 
@@ -22,9 +22,8 @@ export function ModerateHeader() {
       className="sticky top-0 z-30 border-b border-line bg-white shadow-[0_2px_10px_-6px_rgb(16_36_58/0.25)]"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
-        <Link href="/" className="flex items-center gap-2.5 font-serif text-xl font-semibold">
-          <LogoMark className="h-8 w-8" />
-          {site.name}
+        <Link href="/" aria-label={`${site.name} home`} className="flex shrink-0 items-center">
+          <Logo priority className="h-8 sm:h-10" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-6 text-sm lg:flex">
@@ -47,7 +46,7 @@ export function ModerateHeader() {
             </Link>
           ))}
           <Link
-            href="/contact"
+            href={bookingHref}
             className="rounded-sm bg-teal-deep px-4 py-2 font-medium text-white hover:bg-ink"
           >
             Book a consultation
@@ -113,7 +112,7 @@ export function ModerateHeader() {
             </Link>
           ))}
           <Link
-            href="/contact"
+            href={bookingHref}
             className="mt-4 block rounded-sm bg-teal-deep px-4 py-3 text-center font-medium text-white"
           >
             Book a consultation

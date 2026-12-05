@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
+import {
+  ContactFaqIllustration,
+  ContactHeroIllustration,
+  nextStepIllustrations,
+} from "@/components/contact-illustrations";
 import { Faq } from "@/components/faq";
 import { Reveal } from "@/components/reveal";
+import { SocialLinks } from "@/components/social-links";
 import { contactFaqs, nextSteps } from "@/lib/content";
 import { contact } from "@/lib/site";
 
@@ -26,6 +32,10 @@ export default function ContactPage() {
             Tell us a little about your situation and we will come back to you with a sensible first
             step. {contact.responseTime}
           </p>
+
+          <div className="animate-fade-up mt-8" style={{ animationDelay: "200ms" }}>
+            <ContactHeroIllustration className="drift w-full rounded-sm" />
+          </div>
 
           <dl
             className="animate-fade-up mt-10 space-y-6 border-t border-line pt-8"
@@ -73,6 +83,12 @@ export default function ContactPage() {
                 ))}
               </dd>
             </div>
+            <div>
+              <dt className="text-sm font-medium tracking-widest text-teal uppercase">Follow us</dt>
+              <dd className="mt-3">
+                <SocialLinks variant="light" />
+              </dd>
+            </div>
           </dl>
           <p className="mt-6 text-sm text-muted">
             Contact details are placeholders to be confirmed by the firm.
@@ -94,22 +110,29 @@ export default function ContactPage() {
             </h2>
           </Reveal>
           <ol className="mt-10 grid gap-10 md:grid-cols-3">
-            {nextSteps.map((s, n) => (
-              <li key={s.title}>
-                <Reveal delay={n * 120}>
-                  <p className="font-serif text-4xl text-brass">{n + 1}</p>
-                  <h3 className="mt-2 font-serif text-xl">{s.title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted">{s.text}</p>
-                </Reveal>
-              </li>
-            ))}
+            {nextSteps.map((s, n) => {
+              const Art = nextStepIllustrations[n];
+              return (
+                <li key={s.title}>
+                  <Reveal delay={n * 120}>
+                    {Art ? <Art className="mb-5 w-full rounded-sm" /> : null}
+                    <p className="font-serif text-4xl text-brass">{n + 1}</p>
+                    <h3 className="mt-2 font-serif text-xl">{s.title}</h3>
+                    <p className="mt-2 leading-relaxed text-muted">{s.text}</p>
+                  </Reveal>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </section>
 
       <section className="mx-auto max-w-3xl px-5 py-20">
         <Reveal>
-          <h2 className="mb-8 font-serif text-4xl">Before you get in touch</h2>
+          <div className="mb-8 flex items-center justify-between gap-6">
+            <h2 className="font-serif text-4xl">Before you get in touch</h2>
+            <ContactFaqIllustration className="hidden w-44 shrink-0 rounded-sm sm:block" />
+          </div>
           <Faq items={contactFaqs} />
         </Reveal>
       </section>

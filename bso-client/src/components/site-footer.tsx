@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ColorSwitcher } from "@/components/color-switcher";
-import { LogoMark } from "@/components/logo";
+import { Logo } from "@/components/logo";
+import { SocialLinks } from "@/components/social-links";
 import { StyleSwitcher } from "@/components/style-switcher";
 import { footerBlurb } from "@/lib/content";
 import { categories } from "@/lib/services";
@@ -11,9 +12,9 @@ export function SiteFooter() {
     <footer className="border-t border-line bg-ink text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
-          <p className="flex items-center gap-3 font-serif text-2xl">
-            <LogoMark className="h-9 w-9" />
-            {site.name}
+          {/* White plate keeps the logo's dark text and brand colours readable on the dark footer. */}
+          <p className="inline-block rounded-lg bg-white px-4 py-3">
+            <Logo className="h-8 sm:h-9" />
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
             {site.tagline}, serving clients in {site.area}.
@@ -79,6 +80,8 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
+          <p className="mt-6 text-sm font-medium">Follow us</p>
+          <SocialLinks variant="dark" className="mt-3" />
         </div>
       </div>
       <div className="border-t border-white/15 px-5 py-5 text-center text-xs text-white/60">

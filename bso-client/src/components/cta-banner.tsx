@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowIcon, CheckIcon } from "@/components/icons";
 import { GeometricPattern } from "@/components/illustrations";
 import { Reveal } from "@/components/reveal";
-import { contact } from "@/lib/site";
+import { bookingHref, contact } from "@/lib/site";
 
 const reassurances = ["Reply within one working day", "No obligation", "Fixed-fee proposals"];
 
@@ -32,7 +32,7 @@ export function CtaBanner() {
           </div>
           <div className="flex flex-col items-start gap-3 md:items-end">
             <Link
-              href="/contact"
+              href={bookingHref}
               className="inline-flex items-center gap-2 rounded-sm bg-white px-6 py-3 font-medium text-ink hover:bg-paper"
             >
               Book a consultation
