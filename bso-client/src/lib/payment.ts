@@ -1,13 +1,16 @@
-/** Card-form helpers for the demo checkout. Nothing here is sent anywhere. */
+/** Card-form helpers for the demo checkout. Card details are never sent anywhere. */
 
 export const TEST_CARD = {
   number: "4242 4242 4242 4242",
-  expiry: "12/34",
+  expiry: "12/30",
   cvc: "123",
   postcode: "AB1 2CD",
 };
 
 export const digitsOnly = (v: string) => v.replace(/\D/g, "");
+
+/** True only for the published test card. Any other number is treated as a real card. */
+export const isTestCard = (number: string) => digitsOnly(number) === digitsOnly(TEST_CARD.number);
 
 export function formatCardNumber(v: string) {
   return digitsOnly(v)

@@ -19,9 +19,10 @@ import {
   type CardErrors,
   type CardFields,
   TEST_CARD,
+  digitsOnly,
   formatCardNumber,
   formatExpiry,
-  makeReference,
+  isTestCard,
   validateCard,
 } from "@/lib/payment";
 
@@ -31,8 +32,13 @@ const primaryButton =
 
 const noopSubscribe = () => () => {};
 
-/** How long the pretend payment takes, so the "Processing" state is visible in the demo. */
-const FAKE_PROCESSING_MS = 1400;
+const emptyCard = (name: string): CardFields => ({
+  name,
+  number: "",
+  expiry: "",
+  cvc: "",
+  postcode: "",
+});
 
 /* ------------------------------------------------------------------ */
 
@@ -145,40 +151,70 @@ function CheckoutForm({ booking }: { booking: StoredBooking }) {
   const service = bookingServices.find((s) => s.id === booking.serviceId)!;
   const defaultName = `${booking.info.firstName} ${booking.info.lastName}`.trim();
 
-  const [card, setCard] = useState<CardFields>({
-    name: defaultName,
-    number: "",
-    expiry: "",
-    cvc: "",
-    postcode: "",
-  });
+  const [card, setCard] = useState<CardFields>(emptyCard(defaultName));
   const [errors, setErrors] = useState<CardErrors>({});
   const [processing, setProcessing] = useState(false);
   const [paidRef, setPaidRef] = useState<string | null>(null);
+  /** True after someone typed a card that is not the test card. */
+  const [noGateway, setNoGateway] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   if (paidRef) return <PaidView booking={booking} reference={paidRef} />;
 
   function update<K extends keyof CardFields>(key: K, value: CardFields[K]) {
     setCard((prev) => ({ ...prev, [key]: value }));
     if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
+    if (noGateway) setNoGateway(false);
   }
 
-  function pay(e: React.FormEvent) {
+  async function pay(e: React.FormEvent) {
     e.preventDefault();
     if (processing) return;
+    setSubmitError(null);
+
+    // Not the test card: there is no payment gateway yet, so do not process anything. Wipe what was
+    // typed so a real card number never lingers in the page, and point the visitor to the contact page.
+    if (digitsOnly(card.number) && !isTestCard(card.number)) {
+      setCard(emptyCard(card.name));
+      setErrors({});
+      setNoGateway(true);
+      return;
+    }
+
     const found = validateCard(card, todayKey);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
     setProcessing(true);
-    // Demo only: no card detail leaves this page. A real checkout would send the card straight to
-    // the payment provider (for example Stripe Elements) and never touch our own code or state.
-    setTimeout(() => {
-      const reference = makeReference();
-      saveBooking({ ...booking, paidRef: reference });
-      setCard({ name: "", number: "", expiry: "", cvc: "", postcode: "" });
-      setPaidRef(reference);
-    }, FAKE_PROCESSING_MS);
+    try {
+      // Only the booking details are sent. The card fields never leave this page.
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          serviceId: booking.serviceId,
+          date: booking.date,
+          time: booking.time,
+          ...booking.info,
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        reference?: string;
+        error?: string;
+      } | null;
+      if (!res.ok || !data?.ok || !data.reference) {
+        setSubmitError(data?.error ?? "Something went wrong. Please try again.");
+        return;
+      }
+      saveBooking({ ...booking, paidRef: data.reference });
+      setCard(emptyCard(""));
+      setPaidRef(data.reference);
+    } catch {
+      setSubmitError("We could not reach the server. Check your connection and try again.");
+    } finally {
+      setProcessing(false);
+    }
   }
 
   const errorCount = Object.keys(errors).length;
@@ -189,14 +225,16 @@ function CheckoutForm({ booking }: { booking: StoredBooking }) {
         <div className="rounded-sm border border-line bg-tint p-4 text-sm">
           <p className="font-medium">Demonstration checkout</p>
           <p className="mt-1 text-muted">
-            No payment is taken and nothing is sent. Please do not enter real card details. Use the
-            test card below.
+            No payment gateway is connected yet, so no money is taken. Please do not enter real card
+            details. Use the test card. Your booking details will be emailed to the BSO Fintax team,
+            marked as a test payment.
           </p>
           <button
             type="button"
             onClick={() => {
               setCard((prev) => ({ ...prev, ...TEST_CARD }));
               setErrors({});
+              setNoGateway(false);
             }}
             className="mt-2 font-medium text-teal-deep underline underline-offset-4 hover:text-ink"
           >
@@ -206,6 +244,26 @@ function CheckoutForm({ booking }: { booking: StoredBooking }) {
 
         <form onSubmit={pay} noValidate className="mt-6 space-y-5">
           <h2 className="font-serif text-2xl">Payment details</h2>
+
+          {noGateway ? (
+            <div role="alert" className="rounded-sm border border-red-300 bg-red-50 p-4 text-sm">
+              <p className="font-medium text-red-800">We cannot take card payments yet.</p>
+              <p className="mt-1 text-red-800">
+                There is no payment gateway connected, so we did not process that card and it has
+                been cleared from this page. To book, please{" "}
+                <Link href="/contact" className="font-medium underline underline-offset-4">
+                  contact us through our contact page
+                </Link>{" "}
+                and we will arrange it with you.
+              </p>
+            </div>
+          ) : null}
+
+          {submitError ? (
+            <p role="alert" className="text-sm text-red-700">
+              {submitError}
+            </p>
+          ) : null}
 
           {errorCount > 0 ? (
             <p role="alert" className="text-sm text-red-700">
@@ -357,8 +415,8 @@ function PaidView({ booking, reference }: { booking: StoredBooking; reference: s
       </span>
       <p className="mt-4 font-serif text-3xl">Payment received. You are booked in.</p>
       <p className="mt-3 text-muted">
-        This is a demonstration, so no money was taken. On the live site, a confirmation and receipt
-        would be emailed to {booking.info.email}.
+        This was a test payment, so no money was taken. Your booking details have been emailed to
+        the BSO Fintax team, who will be in touch on {booking.info.email}.
       </p>
 
       <dl className="mt-6 space-y-3 border-t border-line pt-6 text-sm">
