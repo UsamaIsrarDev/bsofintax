@@ -1,20 +1,79 @@
 # BSO Fintax — Sample Website
-### Project Documentation (v1.0)
 
-| | |
-|---|---|
-| **Project** | BSO Fintax — Chartered Certified Accountants (Sample / Demo Build) |
-| **Type** | Frontend-only marketing website (no backend) |
-| **Framework** | Next.js (App Router) + TypeScript |
-| **Hosting** | Vercel |
-| **Purpose** | Live demonstration to the client of a modern, fast, secure replacement for the current WordPress site |
-| **Status** | Planning / Module 0 |
-| **Document owner** | Usama (Jeftrend) |
+### Project Documentation (v1.1)
+
+|                    |                                                                                                       |
+| ------------------ | ----------------------------------------------------------------------------------------------------- |
+| **Project**        | BSO Fintax — Chartered Certified Accountants (Sample / Demo Build)                                    |
+| **Type**           | Marketing website with a small server side (email routes only; no database)                           |
+| **Framework**      | Next.js (App Router) + TypeScript                                                                     |
+| **Hosting**        | Vercel                                                                                                |
+| **Purpose**        | Live demonstration to the client of a modern, fast, secure replacement for the current WordPress site |
+| **Status**         | **Demo build complete — awaiting client review and approval** (9 December 2026)                       |
+| **Live demo**      | https://bso-client.vercel.app (hidden from search engines)                                            |
+| **Document owner** | Usama (Jeftrend)                                                                                      |
+
+> **How to read this document.** Sections 1–22 are the original plan and standards. Where the build differs from the plan, the **Project Status** section below and the "As built" notes in Sections 3, 5, 6, 7, 8 and 12 are the source of truth. The Phase 2 estimate is in Section 20.
+
+---
+
+## Project Status (as of 9 December 2026)
+
+### Summary
+
+The demo is built, deployed on Vercel and passing CI. It is ready for the client to review. Three features send **real email** (free consultation booking, test-payment booking, contact enquiry). Everything involving money, availability and prices is still demonstration-grade and is the main work of Phase 2.
+
+### Delivered
+
+| Area                      | Status | Notes                                                                                                     |
+| ------------------------- | ------ | --------------------------------------------------------------------------------------------------------- |
+| Pages                     | Done   | Home, About, Services overview, Contact, Book free consultation, Book an appointment, Checkout            |
+| Services                  | Done   | 6 categories, 27 service pages, statically generated (`generateStaticParams`)                             |
+| Navigation                | Done   | Services, Islamic Finance, Global, Tools, About + booking CTA                                             |
+| VAT calculator            | Done   | Client-side tool with rates, formulas, mistakes and FAQs                                                  |
+| Design options            | Done   | 3 header styles (simple / moderate / advanced) and a colour switcher so the client can choose a direction |
+| Free consultation booking | Done   | Validated, honeypot spam trap, real email with `.ics` calendar file                                       |
+| Paid booking + checkout   | Demo   | 15 paid services (plus the free 30-minute booking), 4 meeting modes; test card only (see below)           |
+| Contact form              | Done   | Real email; Reply goes straight to the visitor                                                            |
+| Security basics           | Done   | Secrets server-side only, input validation, header-injection protection, no card data sent to the server  |
+| CI / workflow             | Done   | GitHub Actions (lint, typecheck, format, build), Husky, lint-staged, commitlint, Vercel previews          |
+| Demo safeguard            | Done   | `noindex` metadata and `robots.txt` disallow all                                                          |
+
+### Demonstration-only behaviour (must change for go-live)
+
+| Area                      | Today                                                                                                                                                                          | For production                                              |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| Payment                   | No gateway. Only `4242 4242 4242 4242` is accepted; the team receives an email marked **[TEST PAYMENT]**. Any other card is cleared and the visitor is directed to `/contact`. | Payment provider (e.g. Stripe), webhooks, receipts, refunds |
+| Availability              | Slots are simulated by a deterministic hash in `lib/booking.ts`, not a real calendar                                                                                           | Real availability, double-booking protection, database      |
+| Prices                    | Placeholder £150 for all paid services                                                                                                                                         | Real price list                                             |
+| Contact details / socials | Placeholders in `lib/site.ts`                                                                                                                                                  | Real details                                                |
+| Customer emails           | Sent to the firm's inbox only                                                                                                                                                  | Customer confirmation and receipt emails                    |
+| Rate limiting             | None (honeypot only)                                                                                                                                                           | Rate limit + bot protection on all API routes               |
+
+### Not built (planned in the original scope)
+
+Insights / MDX blog, Corporation Tax estimator, UK Tax Calendar, sitemap, JSON-LD structured data, Open Graph images, legacy-URL redirect map, privacy / terms pages, cookie consent, unit and E2E tests, measured Lighthouse report. The **Compliance** category page exists but has no service pages beneath it yet.
+
+### Open items
+
+| #   | Item                                                     | Owner          |
+| --- | -------------------------------------------------------- | -------------- |
+| O1  | Client approval of direction, header style and colour    | Client         |
+| O2  | Real contact details, hours, social links                | Client         |
+| O3  | Real price list for bookable services                    | Client         |
+| O4  | Booking rules (availability, confirmation, refunds)      | Client         |
+| O5  | Branding files, copy, photography, team bios, legal text | Client         |
+| O6  | Decide Phase 2 scope, price and start date               | Client + Usama |
+
+### Phase 2 at a glance
+
+About **29–40 working days** (6–8 weeks) for one full-stack developer. Work packages, time and the cost template are in [Section 20](#20-phase-2--path-to-production).
 
 ---
 
 ## Table of Contents
 
+0. [Project Status](#project-status-as-of-9-december-2026)
 1. [Executive Summary](#1-executive-summary)
 2. [Background & Problem Statement](#2-background--problem-statement)
 3. [Goals, Non-Goals & Success Criteria](#3-goals-non-goals--success-criteria)
@@ -54,14 +113,14 @@ The sample is intentionally **frontend-only**: all content lives in typed local 
 
 ### 2.1 Current state (observed on the live site)
 
-| Area | Observation |
-|---|---|
-| Platform | WordPress + Elementor |
-| Security | Site shows signs of **spam/SEO injection**: unrelated third-party outbound links and large volumes of unrelated auto-generated articles on the homepage |
-| Content quality | Repeated/duplicated text blocks, empty homepage sections, typos in copy and URLs, duplicate "Global" pages |
-| SEO | Locale metadata mismatch (`en_US` for a UK business) |
-| Navigation | 7 top-level menus with 30+ sub-pages — heavy for a small firm |
-| Differentiator | Islamic Finance / Zakat services are under-emphasised |
+| Area            | Observation                                                                                                                                             |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Platform        | WordPress + Elementor                                                                                                                                   |
+| Security        | Site shows signs of **spam/SEO injection**: unrelated third-party outbound links and large volumes of unrelated auto-generated articles on the homepage |
+| Content quality | Repeated/duplicated text blocks, empty homepage sections, typos in copy and URLs, duplicate "Global" pages                                              |
+| SEO             | Locale metadata mismatch (`en_US` for a UK business)                                                                                                    |
+| Navigation      | 7 top-level menus with 30+ sub-pages — heavy for a small firm                                                                                           |
+| Differentiator  | Islamic Finance / Zakat services are under-emphasised                                                                                                   |
 
 ### 2.2 Problem statement
 
@@ -86,24 +145,24 @@ The existing site undermines trust for a financial-services firm. The client nee
 
 ### 3.2 Non-Goals (explicitly out of scope for the sample)
 
-- Backend, database, authentication, admin panel
-- Real form submission / email delivery / payments
+- Database, authentication, admin panel
+- Real payments _(email delivery was originally out of scope too; **as built**, three forms now send real email through SMTP — see Section 5)_
 - Live CMS integration
 - Real client logos, testimonials, staff photos, or legal text (placeholders only)
 - Migration of existing WordPress content or DNS cut-over
 
 ### 3.3 Success criteria
 
-| Metric | Target |
-|---|---|
-| Lighthouse Performance (mobile) | ≥ 90 |
-| Lighthouse Accessibility | ≥ 95 |
-| Lighthouse Best Practices / SEO | ≥ 95 |
-| Core Web Vitals | LCP < 2.5s, CLS < 0.1, INP < 200ms |
-| Pages implemented | All routes in the Route Map (Section 8) |
-| TypeScript / ESLint | Zero errors on CI |
-| Responsive | Verified at 360, 768, 1024, 1440 px |
-| Client demo | Runs end-to-end from the live URL without errors |
+| Metric                          | Target                                           |
+| ------------------------------- | ------------------------------------------------ |
+| Lighthouse Performance (mobile) | ≥ 90                                             |
+| Lighthouse Accessibility        | ≥ 95                                             |
+| Lighthouse Best Practices / SEO | ≥ 95                                             |
+| Core Web Vitals                 | LCP < 2.5s, CLS < 0.1, INP < 200ms               |
+| Pages implemented               | All routes in the Route Map (Section 8)          |
+| TypeScript / ESLint             | Zero errors on CI                                |
+| Responsive                      | Verified at 360, 768, 1024, 1440 px              |
+| Client demo                     | Runs end-to-end from the live URL without errors |
 
 ---
 
@@ -153,31 +212,43 @@ flowchart LR
 
 1. **Server Components by default**; Client Components only where interactivity is needed ("islands").
 2. **Content as data** — services, FAQs, team, nav, and insights come from typed files; no hard-coded copy inside components.
-3. **No backend** — no API routes are required for the demo. Forms are mocked on the client.
+3. **No database** — content is local typed data. _As built:_ three small server API routes exist purely to send email (see below). Forms are no longer mocked.
 4. **Config over code** — tax rates, site metadata and navigation are centralised.
+
+**As built — server side (added in v1.1)**
+
+| Route                         | Used by                         | What it does                                                                                                       |
+| ----------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `POST /api/free-consultation` | `/book-free-consultation`       | Validates the booking and emails the team with an `.ics` attachment                                                |
+| `POST /api/checkout`          | `/book-an-appointment/checkout` | Test checkout. Emails the team a booking marked **[TEST PAYMENT]**. Receives booking details only, never card data |
+| `POST /api/contact`           | `/contact`                      | Validates the enquiry and emails the team; Reply-To is the visitor                                                 |
+
+All three share `src/lib/mail.ts` (server-only): SMTP settings from environment variables, validation regexes, HTML escaping, single-line sanitising to block header injection, and one email layout. Mail always goes to `FREE_CONSULTATION_TO`; the visitor's address is only used as Reply-To, so the site cannot be used to send mail to arbitrary people. Each route has a honeypot field (or, for checkout, no public form of its own) and returns `503` if SMTP is not configured.
 
 ---
 
 ## 6. Technology Stack
 
-| Layer | Choice | Reason |
-|---|---|---|
-| Framework | **Next.js (App Router)** — use the latest stable release at project start | Modern rendering model, Vercel-native |
-| Language | **TypeScript** (strict) | Safety, maintainability |
-| Styling | **Tailwind CSS** | Speed, consistent design tokens |
-| UI primitives | **Radix UI / shadcn/ui** (selectively) | Accessible components (dialog, accordion, navigation menu) |
-| Icons | **lucide-react** | Lightweight, consistent |
-| Animation | **Framer Motion** (sparingly) | Subtle, purposeful motion; respects reduced-motion |
-| Forms | **react-hook-form + zod** | Validation without a backend |
-| Content | **MDX** (`next-mdx-remote` or `@next/mdx`) + `gray-matter` | Insights/blog from local files |
-| Fonts | `next/font` | Zero layout shift, self-hosted |
-| Images | `next/image` | Optimisation, lazy loading |
-| Linting / formatting | ESLint + Prettier | Consistent code |
-| Git hooks | Husky + lint-staged + commitlint | Enforce quality on commit |
-| Unit tests | Vitest + Testing Library | Calculators, utilities, components |
-| E2E tests | Playwright | Critical user journeys |
-| Analytics (optional) | Vercel Analytics / Speed Insights | Real-user metrics in the demo |
-| Hosting | **Vercel** | Previews, CDN, zero-config Next.js |
+| Layer                | Choice                                                                    | Reason                                                     |
+| -------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Framework            | **Next.js (App Router)** — use the latest stable release at project start | Modern rendering model, Vercel-native                      |
+| Language             | **TypeScript** (strict)                                                   | Safety, maintainability                                    |
+| Styling              | **Tailwind CSS**                                                          | Speed, consistent design tokens                            |
+| UI primitives        | **Radix UI / shadcn/ui** (selectively)                                    | Accessible components (dialog, accordion, navigation menu) |
+| Icons                | **lucide-react**                                                          | Lightweight, consistent                                    |
+| Animation            | **Framer Motion** (sparingly)                                             | Subtle, purposeful motion; respects reduced-motion         |
+| Forms                | **react-hook-form + zod**                                                 | Validation without a backend                               |
+| Content              | **MDX** (`next-mdx-remote` or `@next/mdx`) + `gray-matter`                | Insights/blog from local files                             |
+| Fonts                | `next/font`                                                               | Zero layout shift, self-hosted                             |
+| Images               | `next/image`                                                              | Optimisation, lazy loading                                 |
+| Linting / formatting | ESLint + Prettier                                                         | Consistent code                                            |
+| Git hooks            | Husky + lint-staged + commitlint                                          | Enforce quality on commit                                  |
+| Unit tests           | Vitest + Testing Library                                                  | Calculators, utilities, components                         |
+| E2E tests            | Playwright                                                                | Critical user journeys                                     |
+| Analytics (optional) | Vercel Analytics / Speed Insights                                         | Real-user metrics in the demo                              |
+| Hosting              | **Vercel**                                                                | Previews, CDN, zero-config Next.js                         |
+
+**As built (v1.1).** The planned stack was simplified. Actual dependencies: Next.js 16.5, React 19, TypeScript (strict), Tailwind CSS 4, `nodemailer` for email, ESLint + Prettier, Husky + lint-staged + commitlint. Not used: Radix/shadcn, Framer Motion, react-hook-form, zod, MDX, Vitest, Playwright (forms use native validation plus server-side checks; animation is CSS). Fonts load through `next/font`.
 
 > **Verification step (Module 0):** confirm the current stable versions of Next.js, React, Tailwind and shadcn/ui at scaffold time and pin them in `package.json`. Do not rely on versions written in this document.
 
@@ -187,22 +258,24 @@ flowchart LR
 
 One of the explicit objectives is to demonstrate rendering techniques. Each page is intentionally mapped to the strategy that best fits it.
 
-| Route | Strategy | Why | What we demonstrate |
-|---|---|---|---|
-| `/` | **SSG** (static) | Content rarely changes, max speed | Static generation, Server Components |
-| `/about`, `/contact`, `/book-consultation` | **SSG** | Static content | Static + client form island |
-| `/services` | **SSG** | Category overview | Static rendering from data |
-| `/services/[category]` | **SSG** with `generateStaticParams` | Known set of categories | Pre-rendering dynamic routes, `dynamicParams = false` |
-| `/services/[category]/[slug]` | **SSG** with `generateStaticParams` | ~30 known service pages | Nested dynamic SSG, per-page metadata |
-| `/insights` | **ISR** (`revalidate`) + **Suspense streaming** for the list | Frequently updated in real life | Incremental regeneration, streaming skeletons |
-| `/insights/[slug]` | **SSG + ISR** | Articles | MDX rendering, `generateMetadata`, JSON-LD `Article` |
-| `/tools/vat-calculator` | **SSG shell + Client Component** | Pure client interactivity | Server shell + client island |
-| `/tools/corporation-tax` | **SSG shell + Client Component** | Same | Same |
-| `/tools/tax-calendar` | **SSR** (dynamic, per request) | Output depends on *today's date* | Dynamic rendering without a backend |
-| `/opengraph-image` (+ per-page) | **Dynamic OG images** (`ImageResponse`) | Social sharing polish | Metadata file conventions |
-| `/sitemap.xml`, `/robots.txt` | **Metadata routes** | SEO | Built-in conventions |
+| Route                                      | Strategy                                                     | Why                               | What we demonstrate                                   |
+| ------------------------------------------ | ------------------------------------------------------------ | --------------------------------- | ----------------------------------------------------- |
+| `/`                                        | **SSG** (static)                                             | Content rarely changes, max speed | Static generation, Server Components                  |
+| `/about`, `/contact`, `/book-consultation` | **SSG**                                                      | Static content                    | Static + client form island                           |
+| `/services`                                | **SSG**                                                      | Category overview                 | Static rendering from data                            |
+| `/services/[category]`                     | **SSG** with `generateStaticParams`                          | Known set of categories           | Pre-rendering dynamic routes, `dynamicParams = false` |
+| `/services/[category]/[slug]`              | **SSG** with `generateStaticParams`                          | ~30 known service pages           | Nested dynamic SSG, per-page metadata                 |
+| `/insights`                                | **ISR** (`revalidate`) + **Suspense streaming** for the list | Frequently updated in real life   | Incremental regeneration, streaming skeletons         |
+| `/insights/[slug]`                         | **SSG + ISR**                                                | Articles                          | MDX rendering, `generateMetadata`, JSON-LD `Article`  |
+| `/tools/vat-calculator`                    | **SSG shell + Client Component**                             | Pure client interactivity         | Server shell + client island                          |
+| `/tools/corporation-tax`                   | **SSG shell + Client Component**                             | Same                              | Same                                                  |
+| `/tools/tax-calendar`                      | **SSR** (dynamic, per request)                               | Output depends on _today's date_  | Dynamic rendering without a backend                   |
+| `/opengraph-image` (+ per-page)            | **Dynamic OG images** (`ImageResponse`)                      | Social sharing polish             | Metadata file conventions                             |
+| `/sitemap.xml`, `/robots.txt`              | **Metadata routes**                                          | SEO                               | Built-in conventions                                  |
 
-**Honest note on ISR in the sample:** because content is local files, ISR output only changes between deployments. It is configured and documented to prove the pattern; it becomes truly meaningful once a CMS is connected (Phase 2). On-demand revalidation can be shown with a protected `revalidatePath` route if the client wants to see it live — this is an *optional* extension, not part of the base scope.
+**As built:** the service pages (`/services`, `/services/[category]`, `/services/[category]/[slug]`) are statically generated with `generateStaticParams`. Home, About, Contact and the VAT calculator are static with client islands. Booking pages use client components that call the API routes in Section 5. Insights, Corporation Tax and Tax Calendar rows above are **not built yet**.
+
+**Honest note on ISR in the sample:** because content is local files, ISR output only changes between deployments. It is configured and documented to prove the pattern; it becomes truly meaningful once a CMS is connected (Phase 2). On-demand revalidation can be shown with a protected `revalidatePath` route if the client wants to see it live — this is an _optional_ extension, not part of the base scope.
 
 **Caching & data rules**
 
@@ -217,7 +290,7 @@ One of the explicit objectives is to demonstrate rendering techniques. Each page
 
 ### 8.1 Simplified navigation (6 items + CTA)
 
-`Services` · `Islamic Finance` · `Global` · `Insights` · `Tools` · `About` — **CTA:** *Book a consultation*
+`Services` · `Islamic Finance` · `Global` · `Insights` · `Tools` · `About` — **CTA:** _Book a consultation_
 
 (The original 7-menu structure is regrouped under **Services** with a mega-menu to reduce clutter.)
 
@@ -272,6 +345,8 @@ One of the explicit objectives is to demonstrate rendering techniques. Each page
 /not-found                          Custom 404
 ```
 
+**As built route map.** Implemented: `/`, `/about`, `/contact`, `/services`, `/services/[category]` (6), `/services/[category]/[slug]` (27), `/tools/vat-calculator`, `/book-free-consultation`, `/book-an-appointment`, `/book-an-appointment/checkout`, `/robots.txt`, custom 404, and the API routes `/api/free-consultation`, `/api/checkout`, `/api/contact`. Booking is at `/book-an-appointment` (the plan called it `/book-consultation`). Not yet built: `/insights/*`, `/tools/corporation-tax`, `/tools/tax-calendar`, `/privacy-policy`, `/terms`, `sitemap.xml`, legacy redirects.
+
 > Islamic Finance and Global are **top-level nav items** that link to their category pages, even though they live under `/services/*` — this keeps the URL scheme consistent while giving the differentiators prominence.
 
 ### 8.3 Legacy URL redirects
@@ -298,8 +373,8 @@ export interface ServiceCategory {
   slug: CategorySlug;
   title: string;
   summary: string;
-  icon: string;          // lucide icon name
-  image: string;         // /public path
+  icon: string; // lucide icon name
+  image: string; // /public path
   order: number;
 }
 
@@ -307,20 +382,20 @@ export interface Service {
   slug: string;
   category: CategorySlug;
   title: string;
-  summary: string;       // 1–2 sentences, used on cards + meta description
+  summary: string; // 1–2 sentences, used on cards + meta description
   intro: string;
   whoItsFor: string[];
   whatWeDo: string[];
   process: { step: string; detail: string }[];
   faqs: { q: string; a: string }[];
-  related: string[];     // service slugs
+  related: string[]; // service slugs
 }
 
 export interface InsightFrontmatter {
   title: string;
   slug: string;
   excerpt: string;
-  date: string;          // ISO
+  date: string; // ISO
   updated?: string;
   tags: string[];
   author: string;
@@ -332,7 +407,12 @@ export interface SiteConfig {
   legalName: string;
   url: string;
   locale: "en-GB";
-  address: { street: string; locality: string; postcode: string; country: "GB" };
+  address: {
+    street: string;
+    locality: string;
+    postcode: string;
+    country: "GB";
+  };
   phone: string;
   email: string;
   social: { label: string; href: string }[];
@@ -370,15 +450,15 @@ content/insights/*.mdx      Articles with frontmatter
 
 ### 10.2 Tokens (initial proposal — confirm with client branding)
 
-| Token | Proposal |
-|---|---|
-| Primary | Deep navy |
-| Accent | Muted emerald/teal (also nods to the Islamic Finance offering without being clichéd) |
-| Neutral | Slate scale |
-| Success / Warning / Error | Standard semantic set, AA-contrast verified |
-| Typography | One serif for headings + one sans for body via `next/font` |
-| Radius / Shadow | Small radius, soft shadows |
-| Breakpoints | Tailwind defaults |
+| Token                     | Proposal                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------ |
+| Primary                   | Deep navy                                                                            |
+| Accent                    | Muted emerald/teal (also nods to the Islamic Finance offering without being clichéd) |
+| Neutral                   | Slate scale                                                                          |
+| Success / Warning / Error | Standard semantic set, AA-contrast verified                                          |
+| Typography                | One serif for headings + one sans for body via `next/font`                           |
+| Radius / Shadow           | Small radius, soft shadows                                                           |
+| Breakpoints               | Tailwind defaults                                                                    |
 
 Tokens are defined as CSS variables + Tailwind theme extension so a re-brand is a single-file change.
 
@@ -397,6 +477,8 @@ Tokens are defined as CSS variables + Tailwind theme extension so a re-brand is 
 ---
 
 ## 11. Repository Structure
+
+> **As built:** the repository root holds `README.md`, `docs/` and `.github/`; the Next.js app lives in `bso-client/`. The tree below is the original plan, so paths such as `src/data/*`, `content/insights/` and `tests/` do not exist yet. Content currently lives in `bso-client/src/lib/` (`services.ts`, `service-details.ts`, `content.ts`, `site.ts`).
 
 ```
 bsofintax/
@@ -478,7 +560,7 @@ bsofintax/
 ### 12.1 Branching
 
 - `main` — always deployable; production-style Vercel deployment.
-- `develop` *(optional)* — integration branch.
+- `develop` _(optional)_ — integration branch.
 - `feat/<module>-<short-name>`, `fix/<short-name>`, `chore/<short-name>`, `docs/<short-name>`.
 
 ### 12.2 Commits (Conventional Commits)
@@ -508,13 +590,25 @@ Every PR uses the template and must include: summary, screenshots (desktop + mob
 
 ### 12.5 Environment variables
 
-The demo needs almost none:
+**As built (v1.1):** the email routes need SMTP settings. They live in `bso-client/.env` locally and in Vercel → Settings → Environment Variables when deployed.
 
-```
-NEXT_PUBLIC_SITE_URL=https://<your-vercel-domain>
-```
+| Variable               | Secret? | Purpose                                                                        |
+| ---------------------- | ------- | ------------------------------------------------------------------------------ |
+| `SMTP_HOST`            | Yes     | Mail server address                                                            |
+| `SMTP_PORT`            | No      | Mail server port (default 587; 465 uses TLS)                                   |
+| `SMTP_USER`            | Yes     | Mail account username                                                          |
+| `SMTP_PASS`            | **Yes** | Mail account password (use an app password)                                    |
+| `MAIL_FROM`            | No      | Sender shown on emails (optional, defaults to `SMTP_USER`)                     |
+| `FREE_CONSULTATION_TO` | Yes     | Inbox that receives free bookings, test-payment bookings and contact enquiries |
+| `NEXT_PUBLIC_SITE_URL` | No      | Public site URL. The only variable that is exposed to the browser              |
 
-Never commit secrets. `.env.example` documents every variable.
+**Rules**
+
+- Never commit secrets. `.env*` is git-ignored (except `.env.example`, which documents every variable with fake values).
+- Never give a secret the `NEXT_PUBLIC_` prefix: those values are copied into the browser bundle. All SMTP variables are read only in server code (`lib/mail.ts` and the API routes).
+- In Vercel, set variables for **Production**; add **Preview** only if previews should send mail (use a test inbox for `FREE_CONSULTATION_TO` there). Mark `SMTP_PASS` as **Sensitive**. Redeploy after any change.
+- If a secret is ever committed or shared, rotate it immediately; deleting the file is not enough.
+- Missing SMTP variables do not crash the build; the API routes return `503` and log a clear message.
 
 ---
 
@@ -522,51 +616,63 @@ Never commit secrets. `.env.example` documents every variable.
 
 Estimates assume one full-stack developer. Each module ends with a **demoable increment** and a merged PR.
 
-### Module 0 — Project Setup & Governance *(0.5 day)*
+### Module 0 — Project Setup & Governance _(0.5 day)_
+
 **Deliverables:** repo `bsofintax`, Next.js + TS + Tailwind scaffold, ESLint/Prettier, Husky/lint-staged/commitlint, folder structure, `README`, `docs/`, CI workflow (lint + typecheck + build), first Vercel deployment connected.
 **Acceptance:** empty-shell site is live on a Vercel URL; CI is green; PRs create previews.
 
-### Module 1 — Design System & Layout *(1 day)*
+### Module 1 — Design System & Layout _(1 day)_
+
 **Deliverables:** tokens, fonts, `Container/Section`, `Header` + `MegaMenu` + `MobileNav`, `Footer`, base UI components (button, card, badge, accordion), 404 page.
 **Acceptance:** nav works with keyboard + touch; layout consistent on all breakpoints.
 
-### Module 2 — Content Model & Data Layer *(1 day)*
+### Module 2 — Content Model & Data Layer _(1 day)_
+
 **Deliverables:** TypeScript types, `site`, `navigation`, `categories`, all `services` data (placeholder copy), `tax-config`, content loaders in `lib/`.
 **Acceptance:** all 6 categories and ~30 services load from typed data with no `any`.
 
-### Module 3 — Homepage *(1.5 days)*
+### Module 3 — Homepage _(1.5 days)_
+
 **Sections:** Hero (value prop + CTA) → trust strip → services grid → "Who we serve" → Islamic Finance spotlight → process/why-us → stats → testimonials (placeholder) → insights teaser → CTA banner.
 **Acceptance:** fully static, LCP image optimised, all sections populated (no empty headings).
 
-### Module 4 — Services Pages *(2 days)*
+### Module 4 — Services Pages _(2 days)_
+
 **Deliverables:** `/services` overview, category template, service detail template (intro, who it's for, what we do, process, FAQ, related, CTA), `generateStaticParams`, `generateMetadata`, FAQ JSON-LD, breadcrumbs.
 **Acceptance:** every route in Section 8 pre-renders at build; unknown slugs 404.
 
-### Module 5 — About, Contact & Booking *(1 day)*
+### Module 5 — About, Contact & Booking _(1 day)_
+
 **Deliverables:** About page, Contact page (details + map placeholder), Contact form and Booking form with zod validation and mocked success state, accessible error handling.
 **Acceptance:** validation messages are clear; form is keyboard/screen-reader friendly; clearly labelled as a demo submission.
 
-### Module 6 — Insights (MDX + ISR) *(1.5 days)*
+### Module 6 — Insights (MDX + ISR) _(1.5 days)_
+
 **Deliverables:** 6–8 sample articles, list page with tag filter + search (client-side), article page with TOC, reading time, share links, related articles, `Article` JSON-LD, `revalidate` configured, Suspense streaming on the list.
 **Acceptance:** articles render from MDX; ISR config documented; metadata correct.
 
-### Module 7 — Interactive Tools *(1.5 days)*
+### Module 7 — Interactive Tools _(1.5 days)_
+
 **Deliverables:** VAT calculator, Corporation Tax estimator (client islands, pure logic in `lib/tax.ts` with unit tests), UK Tax Calendar (SSR, date-driven), shared `Disclaimer` component.
 **Acceptance:** calculators match unit-test expectations; calendar visibly changes with the request date; disclaimers present.
 
-### Module 8 — SEO, Performance & Accessibility *(1 day)*
+### Module 8 — SEO, Performance & Accessibility _(1 day)_
+
 **Deliverables:** `sitemap.ts`, `robots.ts`, canonical URLs, OG images, `LocalBusiness` / `AccountingService` + `Organization` JSON-LD, legacy-redirect map, image audit, font audit, bundle analysis, a11y audit (axe), Lighthouse pass.
 **Acceptance:** targets in Section 3.3 met.
 
-### Module 9 — QA & Testing *(1 day)*
+### Module 9 — QA & Testing _(1 day)_
+
 **Deliverables:** Vitest suites (tax logic, utils), Playwright journeys (home → service → contact; nav on mobile; calculators; 404), cross-browser spot check (Chrome, Safari, Firefox), mobile device check.
 **Acceptance:** CI runs tests; no blocker defects open.
 
-### Module 10 — Deployment & Release *(0.5 day)*
+### Module 10 — Deployment & Release _(0.5 day)_
+
 **Deliverables:** production Vercel project, environment variables, custom demo domain/subdomain (optional), analytics (optional), `noindex` safeguard for the demo, release tag `v1.0.0`.
 **Acceptance:** public URL stable; demo site is **not indexed** by search engines.
 
-### Module 11 — Client Demo & Handover *(0.5 day)*
+### Module 11 — Client Demo & Handover _(0.5 day)_
+
 **Deliverables:** `DEMO_SCRIPT.md`, walkthrough, feedback capture sheet, Phase 2 proposal outline.
 **Acceptance:** dry-run completed with no issues.
 
@@ -592,7 +698,8 @@ gantt
     M10 Deploy         :m10, after m9, 1d
     M11 Demo           :m11, after m10, 1d
 ```
-*(Dates are placeholders — replace with the real start date.)*
+
+_(Dates are placeholders — replace with the real start date.)_
 
 ---
 
@@ -629,15 +736,15 @@ gantt
 
 ## 15. Testing & Quality Gates
 
-| Level | Tooling | Scope |
-|---|---|---|
-| Static analysis | TypeScript strict, ESLint | Every commit (lint-staged) + CI |
-| Unit | Vitest | `lib/tax.ts`, `lib/dates.ts`, content loaders, utilities |
-| Component | Testing Library | Forms, FAQ accordion, calculators |
-| E2E | Playwright | Critical journeys on Chromium (+ WebKit/Firefox smoke) |
-| Accessibility | `axe` (Playwright) | Key pages |
-| Performance | Lighthouse (manual or CI) | Home, a service page, an article |
-| Visual check | Manual on Vercel Preview | Each PR |
+| Level           | Tooling                   | Scope                                                    |
+| --------------- | ------------------------- | -------------------------------------------------------- |
+| Static analysis | TypeScript strict, ESLint | Every commit (lint-staged) + CI                          |
+| Unit            | Vitest                    | `lib/tax.ts`, `lib/dates.ts`, content loaders, utilities |
+| Component       | Testing Library           | Forms, FAQ accordion, calculators                        |
+| E2E             | Playwright                | Critical journeys on Chromium (+ WebKit/Firefox smoke)   |
+| Accessibility   | `axe` (Playwright)        | Key pages                                                |
+| Performance     | Lighthouse (manual or CI) | Home, a service page, an article                         |
+| Visual check    | Manual on Vercel Preview  | Each PR                                                  |
 
 **CI pipeline (GitHub Actions):** install → lint → typecheck → unit tests → build → (optional) Playwright against preview.
 **Merge rule:** CI must be green and the Preview verified before merging into `main`.
@@ -686,17 +793,17 @@ gantt
 
 ## 18. Risks & Mitigations
 
-| # | Risk | Likelihood | Impact | Mitigation |
-|---|---|---|---|---|
-| R1 | Scope creep (backend features requested mid-build) | Medium | High | Non-goals documented; park requests in Phase 2 backlog |
-| R2 | Tax figures shown are outdated or wrong | Medium | High | Config file with dates, visible disclaimer, verify against GOV.UK, "not advice" labelling |
-| R3 | Copying client assets/content without permission | Low | High | Original copy and licensed imagery only; log in `ASSETS.md` |
-| R4 | Spam/hacked content accidentally reused | Low | High | Content written from scratch; never copy from the live site |
-| R5 | Demo indexed by search engines | Medium | Medium | `noindex` + `X-Robots-Tag` until real launch |
-| R6 | Framework/version drift (Next.js, Tailwind) | Medium | Medium | Pin versions; verify docs at scaffold time; record in ADR |
-| R7 | Performance regressions from heavy imagery/animation | Medium | Medium | Image budget, Lighthouse in review, reduced-motion support |
-| R8 | Accessibility gaps | Medium | Medium | Radix primitives, axe checks, keyboard testing in DoD |
-| R9 | Timeline slip | Medium | Medium | Modules each produce a demoable increment; cut Tools/ISR extras first |
+| #   | Risk                                                 | Likelihood | Impact | Mitigation                                                                                |
+| --- | ---------------------------------------------------- | ---------- | ------ | ----------------------------------------------------------------------------------------- |
+| R1  | Scope creep (backend features requested mid-build)   | Medium     | High   | Non-goals documented; park requests in Phase 2 backlog                                    |
+| R2  | Tax figures shown are outdated or wrong              | Medium     | High   | Config file with dates, visible disclaimer, verify against GOV.UK, "not advice" labelling |
+| R3  | Copying client assets/content without permission     | Low        | High   | Original copy and licensed imagery only; log in `ASSETS.md`                               |
+| R4  | Spam/hacked content accidentally reused              | Low        | High   | Content written from scratch; never copy from the live site                               |
+| R5  | Demo indexed by search engines                       | Medium     | Medium | `noindex` + `X-Robots-Tag` until real launch                                              |
+| R6  | Framework/version drift (Next.js, Tailwind)          | Medium     | Medium | Pin versions; verify docs at scaffold time; record in ADR                                 |
+| R7  | Performance regressions from heavy imagery/animation | Medium     | Medium | Image budget, Lighthouse in review, reduced-motion support                                |
+| R8  | Accessibility gaps                                   | Medium     | Medium | Radix primitives, axe checks, keyboard testing in DoD                                     |
+| R9  | Timeline slip                                        | Medium     | Medium | Modules each produce a demoable increment; cut Tools/ISR extras first                     |
 
 ---
 
@@ -704,16 +811,19 @@ gantt
 
 Short log; full entries are kept in `docs/DECISIONS.md`.
 
-| ADR | Decision | Status |
-|---|---|---|
-| ADR-001 | Use Next.js App Router with TypeScript | Accepted |
-| ADR-002 | Frontend-only; content in typed files + MDX | Accepted |
-| ADR-003 | `/services/[category]/[slug]` URL scheme, with a legacy redirect map | Accepted |
-| ADR-004 | Tailwind CSS + Radix/shadcn primitives | Accepted |
-| ADR-005 | Forms are mocked with zod validation; no submission backend in the sample | Accepted |
-| ADR-006 | Tax Calendar uses SSR purely to demonstrate dynamic rendering | Accepted |
-| ADR-007 | `noindex` on the demo deployment | Accepted |
-| ADR-008 | Tax rates centralised in `tax-config.ts` with review dates | Accepted |
+| ADR     | Decision                                                                                                                                                                                                                            | Status                               |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| ADR-001 | Use Next.js App Router with TypeScript                                                                                                                                                                                              | Accepted                             |
+| ADR-002 | Frontend-only; content in typed files + MDX                                                                                                                                                                                         | Accepted                             |
+| ADR-003 | `/services/[category]/[slug]` URL scheme, with a legacy redirect map                                                                                                                                                                | Accepted                             |
+| ADR-004 | Tailwind CSS + Radix/shadcn primitives                                                                                                                                                                                              | Accepted                             |
+| ADR-005 | Forms are mocked with zod validation; no submission backend in the sample                                                                                                                                                           | Accepted                             |
+| ADR-006 | Tax Calendar uses SSR purely to demonstrate dynamic rendering                                                                                                                                                                       | Accepted                             |
+| ADR-007 | `noindex` on the demo deployment                                                                                                                                                                                                    | Accepted                             |
+| ADR-008 | Tax rates centralised in `tax-config.ts` with review dates                                                                                                                                                                          | Accepted _(not yet implemented)_     |
+| ADR-009 | Superseding ADR-005: forms send real email through SMTP (`nodemailer`) from three Next.js route handlers; all mail goes to one team inbox and the visitor's address is Reply-To only                                                | Accepted (v1.1)                      |
+| ADR-010 | Checkout is a test checkout: only the `4242` test card is accepted, card fields never leave the browser, any other card is cleared and the visitor is sent to `/contact`, and the team is emailed a booking marked `[TEST PAYMENT]` | Accepted (v1.1), replaced in Phase 2 |
+| ADR-011 | `typecheck` runs `next typegen` first, because `LayoutProps` is generated and a fresh CI checkout does not have it                                                                                                                  | Accepted (v1.1)                      |
 
 ---
 
@@ -721,47 +831,83 @@ Short log; full entries are kept in `docs/DECISIONS.md`.
 
 If the client approves the direction:
 
-| Area | Recommendation |
-|---|---|
-| CMS | Headless CMS (e.g. Sanity, Contentful, Strapi) or headless WordPress so staff can edit content — this also makes ISR / on-demand revalidation truly valuable |
-| Forms | Server Actions or a provider (e.g. Resend/Formspree) with spam protection and rate limiting |
-| Booking | Calendly/Cal.com embed or a custom scheduler |
-| Live chat | Replace "Chat Now" with a vetted provider |
-| Client portal | Auth + document upload (separate scoped project) |
-| Compliance | Cookie consent, privacy policy, terms, accessibility statement, ICO registration details |
-| Security | Security headers/CSP, dependency scanning, WAF as needed |
-| Migration | Domain cut-over plan, redirect map execution, Search Console verification and re-submission |
-| Monitoring | Vercel Analytics, uptime monitoring, error tracking |
-| Content | Real photography, testimonials, team bios, case studies, professionally reviewed copy |
+### 20.1 Work packages, time and cost
+
+Estimates are in **working days for one full-stack developer**. They are indicative and are confirmed once the client's open items (O1–O6) are answered. **Cost = days × the agreed daily rate**; fill the cost column when the rate is agreed.
+
+| #   | Work package              | Deliverables                                                                                                                         | Time                                 | Cost      |
+| --- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ | --------- |
+| 1   | Real payments             | Payment provider checkout (e.g. Stripe), webhooks, payment confirmation, customer receipt and confirmation emails, refund handling   | 4–6 days                             | £____     |
+| 2   | Real booking system       | Database, availability managed by the firm, double-booking protection, calendar invites to both sides, cancellation/reschedule rules | 5–7 days                             | £____     |
+| 3   | Content management        | Headless CMS (or admin area) so staff edit services, prices, FAQs and copy                                                           | 5–8 days                             | £____     |
+| 4   | Insights (blog)           | Article list, tags, search, article pages, `Article` structured data                                                                 | 3–4 days                             | £____     |
+| 5   | More tools                | Corporation Tax estimator, UK Tax Calendar (rates in a dated config file)                                                            | 3 days                               | £____     |
+| 6   | Legal and compliance      | Privacy policy, terms, cookie consent, accessibility statement                                                                       | 2 days                               | £____     |
+| 7   | SEO and migration prep    | Sitemap, JSON-LD, Open Graph images, redirect map from old WordPress URLs, remove `noindex` at launch                                | 2–3 days                             | £____     |
+| 8   | Testing and accessibility | Vitest + Playwright suites, axe audit, Lighthouse report, cross-browser and mobile checks                                            | 3 days                               | £____     |
+| 9   | Security hardening        | Rate limiting, bot protection (e.g. Turnstile), security headers / CSP, dependency scanning                                          | 1–2 days                             | £____     |
+| 10  | Launch                    | Domain cut-over, Search Console, monitoring and error tracking, handover and training                                                | 1–2 days                             | £____     |
+|     | **Total**                 |                                                                                                                                      | **≈ 29–40 working days (6–8 weeks)** | **£____** |
+
+**Suggested order.** Stage A: packages 1, 2 and 9 (the site can take real bookings and payments). Stage B: 3, 4 and 5 (staff can run the content). Stage C: 6, 7, 8 and 10 (launch readiness). Each stage ends with a demoable, approvable increment. Packages 3–5 can run in parallel with a second developer.
+
+**Optional, quoted separately:** client portal (login and document upload).
+
+**Running costs after launch** (third parties, confirmed at the time): hosting, domain, payment provider fees, email service, database hosting, and the CMS plan if applicable.
+
+**Assumptions:** the client answers open items promptly; copy, photography and legal text are supplied by the client; one round of feedback per stage; changes beyond the agreed scope are estimated separately.
+
+### 20.2 Approval flow
+
+1. Client reviews the live demo and sends feedback.
+2. Agreed changes are applied to the demo.
+3. Client approves scope, price and timeline in writing.
+4. Phase 2 begins with Stage A.
+
+### 20.3 Recommendations by area
+
+| Area          | Recommendation                                                                                                                                               |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| CMS           | Headless CMS (e.g. Sanity, Contentful, Strapi) or headless WordPress so staff can edit content — this also makes ISR / on-demand revalidation truly valuable |
+| Forms         | Server Actions or a provider (e.g. Resend/Formspree) with spam protection and rate limiting                                                                  |
+| Booking       | Calendly/Cal.com embed or a custom scheduler                                                                                                                 |
+| Live chat     | Replace "Chat Now" with a vetted provider                                                                                                                    |
+| Client portal | Auth + document upload (separate scoped project)                                                                                                             |
+| Compliance    | Cookie consent, privacy policy, terms, accessibility statement, ICO registration details                                                                     |
+| Security      | Security headers/CSP, dependency scanning, WAF as needed                                                                                                     |
+| Migration     | Domain cut-over plan, redirect map execution, Search Console verification and re-submission                                                                  |
+| Monitoring    | Vercel Analytics, uptime monitoring, error tracking                                                                                                          |
+| Content       | Real photography, testimonials, team bios, case studies, professionally reviewed copy                                                                        |
 
 ---
 
 ## 21. Glossary
 
-| Term | Meaning |
-|---|---|
-| **SSG** | Static Site Generation — pages built at build time |
-| **ISR** | Incremental Static Regeneration — static pages refreshed after a set interval or on demand |
-| **SSR** | Server-Side Rendering — page rendered per request |
-| **RSC** | React Server Components |
-| **Client island** | A small interactive Client Component inside a mostly server-rendered page |
-| **MDX** | Markdown with embedded React components |
-| **ADR** | Architecture Decision Record |
-| **MTD** | Making Tax Digital (UK) |
-| **CIS** | Construction Industry Scheme (UK) |
-| **IR35** | UK off-payroll working rules |
-| **SEIS / EIS** | UK start-up investment tax relief schemes |
-| **Zakat** | Annual obligatory charitable giving in Islam; calculated on eligible wealth |
-| **DoD** | Definition of Done |
+| Term              | Meaning                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------ |
+| **SSG**           | Static Site Generation — pages built at build time                                         |
+| **ISR**           | Incremental Static Regeneration — static pages refreshed after a set interval or on demand |
+| **SSR**           | Server-Side Rendering — page rendered per request                                          |
+| **RSC**           | React Server Components                                                                    |
+| **Client island** | A small interactive Client Component inside a mostly server-rendered page                  |
+| **MDX**           | Markdown with embedded React components                                                    |
+| **ADR**           | Architecture Decision Record                                                               |
+| **MTD**           | Making Tax Digital (UK)                                                                    |
+| **CIS**           | Construction Industry Scheme (UK)                                                          |
+| **IR35**          | UK off-payroll working rules                                                               |
+| **SEIS / EIS**    | UK start-up investment tax relief schemes                                                  |
+| **Zakat**         | Annual obligatory charitable giving in Islam; calculated on eligible wealth                |
+| **DoD**           | Definition of Done                                                                         |
 
 ---
 
 ## 22. Change Log
 
-| Version | Date | Author | Notes |
-|---|---|---|---|
-| 1.0 | _fill on commit_ | Usama | Initial documentation: scope, architecture, rendering strategy, modules, standards |
+| Version | Date             | Author | Notes                                                                                                                                                                                                                                                                                           |
+| ------- | ---------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.0     | _fill on commit_ | Usama  | Initial documentation: scope, architecture, rendering strategy, modules, standards                                                                                                                                                                                                              |
+| 1.1     | 9 Dec 2026       | Usama  | Added Project Status. Documented as-built stack, routes and server side (email API routes, shared `lib/mail.ts`). Test checkout behaviour. Environment variables and secret-handling rules. ADR-009 to ADR-011. Phase 2 work packages with time estimates and cost template. Fixed CI typecheck |
 
 ---
 
-*This document is a living artefact. Update it in the same PR as any change that affects scope, architecture, routes, or standards.*
+_This document is a living artefact. Update it in the same PR as any change that affects scope, architecture, routes, or standards._
