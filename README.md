@@ -1,4 +1,4 @@
-# BSO Fintax — Website (Demo Build)
+# BSO Fintax - Website (Demo Build)
 
 A modern, fast and secure replacement for the current BSO Fintax WordPress site, built with **Next.js** and hosted on **Vercel**.
 
@@ -22,7 +22,7 @@ A modern, fast and secure replacement for the current BSO Fintax WordPress site,
 - **Services:** 6 categories and **27 service pages**, all pre-built for speed. Each page has an overview, who it is for, what we do, the process and FAQs.
 - **Islamic Finance and Global** are top-level menu items, so the firm's differentiators stand out.
 - **VAT calculator** tool with rates, formulas, common mistakes and FAQs.
-- **Choose-your-look controls:** three header styles (simple, moderate, advanced) and a colour switcher, so the client can pick a direction during the review.
+- **Choose-your-look controls:** three header styles (simple, moderate, advanced), so the client can pick a direction during the review.
 - **Free 30-minute consultation booking.** The booking arrives by **real email** to the firm's inbox, with a calendar invite attached.
 - **Paid appointment booking** (15 paid services, 4 meeting types: Zoom, WhatsApp, Teams, In-House) with a checkout page.
 - **Contact form.** Enquiries arrive by **real email** and Reply goes straight to the visitor.

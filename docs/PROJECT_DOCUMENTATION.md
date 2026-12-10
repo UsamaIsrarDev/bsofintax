@@ -31,7 +31,7 @@ The demo is built, deployed on Vercel and passing CI. It is ready for the client
 | Services                  | Done   | 6 categories, 27 service pages, statically generated (`generateStaticParams`)                             |
 | Navigation                | Done   | Services, Islamic Finance, Global, Tools, About + booking CTA                                             |
 | VAT calculator            | Done   | Client-side tool with rates, formulas, mistakes and FAQs                                                  |
-| Design options            | Done   | 3 header styles (simple / moderate / advanced) and a colour switcher so the client can choose a direction |
+| Design options            | Done   | 3 header styles (simple / moderate / advanced) so the client can choose a direction |
 | Free consultation booking | Done   | Validated, honeypot spam trap, real email with `.ics` calendar file                                       |
 | Paid booking + checkout   | Demo   | 15 paid services (plus the free 30-minute booking), 4 meeting modes; test card only (see below)           |
 | Contact form              | Done   | Real email; Reply goes straight to the visitor                                                            |

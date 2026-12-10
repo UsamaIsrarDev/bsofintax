@@ -2,8 +2,8 @@ import type { ComponentType, ReactNode, SVGProps } from "react";
 
 /**
  * Illustrations for the home page sections "Why BSO Fintax" and "How we work".
- * Same palette as illustrations.tsx: ink and brass are fixed, teal / tint / glow follow the
- * visitor's chosen site colour through CSS variables.
+ * Same palette as illustrations.tsx: ink and brass are fixed, teal / tint / glow follow
+ * the brand colour through CSS variables.
  */
 
 export type Props = SVGProps<SVGSVGElement>;
