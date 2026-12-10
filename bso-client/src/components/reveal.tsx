@@ -4,8 +4,8 @@ import type { CSSProperties, ReactNode } from "react";
 import { useInView } from "@/hooks/use-in-view";
 
 /**
- * Fades its children in when they scroll into view. How it looks (none, soft or rich) is
- * decided by the active site style in globals.css, so it can be used on any page.
+ * Fades its children in with a light upward move when they scroll into view. The look is
+ * defined by .reveal in globals.css, so it can be used on any page.
  */
 export function Reveal({
   children,

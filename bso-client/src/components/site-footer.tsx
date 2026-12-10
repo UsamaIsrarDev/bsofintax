@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { SocialLinks } from "@/components/social-links";
-import { StyleSwitcher } from "@/components/style-switcher";
 import { footerBlurb } from "@/lib/content";
 import { categories } from "@/lib/services";
 import { contact, site } from "@/lib/site";
@@ -19,7 +18,6 @@ export function SiteFooter() {
             {site.tagline}, serving clients in {site.area}.
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">{footerBlurb}</p>
-          <StyleSwitcher />
         </div>
         <div>
           <p className="text-sm font-medium">Services</p>

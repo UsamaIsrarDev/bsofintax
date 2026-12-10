@@ -31,7 +31,7 @@ The demo is built, deployed on Vercel and passing CI. It is ready for the client
 | Services                  | Done   | 6 categories, 27 service pages, statically generated (`generateStaticParams`)                             |
 | Navigation                | Done   | Services, Islamic Finance, Global, Tools, About + booking CTA                                             |
 | VAT calculator            | Done   | Client-side tool with rates, formulas, mistakes and FAQs                                                  |
-| Design options            | Done   | 3 header styles (simple / moderate / advanced) so the client can choose a direction |
+| Design                    | Done   | One simple, flat style with a light scroll-in animation                                                   |
 | Free consultation booking | Done   | Validated, honeypot spam trap, real email with `.ics` calendar file                                       |
 | Paid booking + checkout   | Demo   | 15 paid services (plus the free 30-minute booking), 4 meeting modes; test card only (see below)           |
 | Contact form              | Done   | Real email; Reply goes straight to the visitor                                                            |
@@ -58,7 +58,7 @@ Insights / MDX blog, Corporation Tax estimator, UK Tax Calendar, sitemap, JSON-L
 
 | #   | Item                                                     | Owner          |
 | --- | -------------------------------------------------------- | -------------- |
-| O1  | Client approval of direction, header style and colour    | Client         |
+| O1  | Client approval of direction and colour                 | Client         |
 | O2  | Real contact details, hours, social links                | Client         |
 | O3  | Real price list for bookable services                    | Client         |
 | O4  | Booking rules (availability, confirmation, refunds)      | Client         |

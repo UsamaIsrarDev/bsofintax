@@ -82,9 +82,9 @@ Before you push, run lint, typecheck and format:check. The CI runs the same thre
 Inside `bso-client/src`:
 
 - `app/`: the pages and API routes. Each folder is a URL: `about`, `contact`, `services`, `book-an-appointment`, `book-free-consultation`, `tools/vat-calculator`. `app/api/` holds the three email routes (`checkout`, `contact`, `free-consultation`). `app/globals.css` holds the colours, fonts and animations.
-- `components/`: reusable UI. The three headers (`header-simple`, `header-moderate`, `header-advanced`), the footer, the style switcher, the contact form, the VAT calculator and the illustrations. `components/booking/` holds the calendar and the booking, free consultation and checkout wizards.
+- `components/`: reusable UI. The header (`header-simple`), the footer, the scroll reveal wrapper, the contact form, the VAT calculator and the illustrations. `components/booking/` holds the calendar and the booking, free consultation and checkout wizards.
 - `lib/`: content and helpers. No React in here.
-- `hooks/`: small React hooks (scroll reveal, count-up, saved site style, and so on).
+- `hooks/`: small React hooks (scroll reveal, count-up, header menus, and so on).
 
 `bso-client/public/brand` holds the logo files.
 
@@ -96,9 +96,8 @@ Most text changes do not need any component work:
 - `lib/services.ts` and `lib/service-details.ts`: the service categories and the text on each service page.
 - `lib/content.ts`: copy for the home, about, contact, services and VAT calculator pages (why us, sectors, key dates, team, FAQs, VAT rates and the footer text).
 - `lib/booking.ts`: bookable services, prices (the placeholder price is set here), consultation modes and the calendar date helpers. `lib/payment.ts` holds the demo checkout card helpers and the test card (no real payments are taken).
-- `lib/site-style.ts`: the three site styles (simple, moderate, advanced) and which one is the default.
 
-The brand colour is green and is set in `app/globals.css`. The site style switcher in the footer changes the amount of motion and effects only.
+The brand colour is green and is set in `app/globals.css`. The site uses one flat style (`data-style="simple"` in `app/layout.tsx`) with a light fade-in when sections scroll into view (`.reveal` in `app/globals.css`).
 
 ## 9. Working with Git
 

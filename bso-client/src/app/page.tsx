@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { CtaBanner } from "@/components/cta-banner";
 import { ArrowIcon, CategoryIcon, CheckIcon } from "@/components/icons";
 import { GeometricPattern } from "@/components/illustrations";
@@ -14,7 +14,6 @@ import { Faq } from "@/components/faq";
 import { Reveal } from "@/components/reveal";
 import { useCountUp } from "@/hooks/use-count-up";
 import { useInView } from "@/hooks/use-in-view";
-import { useSiteStyle } from "@/hooks/use-site-style";
 import { keyDates, sectors, trustPoints, whyUs } from "@/lib/content";
 import { categories, faqs } from "@/lib/services";
 import { bookingHref, site } from "@/lib/site";
@@ -447,25 +446,11 @@ function ZakatQuick() {
 
 function Testimonials() {
   const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const style = useSiteStyle();
-
-  useEffect(() => {
-    if (paused || style === "simple") return;
-    const id = setInterval(() => setI((x) => (x + 1) % testimonials.length), 6000);
-    return () => clearInterval(id);
-  }, [paused, style]);
 
   const t = testimonials[i];
 
   return (
-    <div
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-      className="mx-auto max-w-3xl text-center"
-    >
+    <div className="mx-auto max-w-3xl text-center">
       <p aria-hidden className="font-serif text-7xl leading-none text-brass">
         &ldquo;
       </p>

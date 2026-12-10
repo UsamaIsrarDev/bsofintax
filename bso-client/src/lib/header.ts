@@ -1,14 +1,6 @@
 import { categories } from "@/lib/services";
 import { contact } from "@/lib/site";
 
-/** Columns of the services menu, balanced by number of services. */
-export const megaColumns = [
-  ["taxation"],
-  ["business-advisory"],
-  ["corporate-services"],
-  ["islamic-finance", "compliance", "global"],
-];
-
 /** Main navigation of the classic header, in the order visitors expect it. */
 export const classicNav = [
   { label: "Home", href: "/" },
