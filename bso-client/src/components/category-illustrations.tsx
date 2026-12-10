@@ -2,8 +2,8 @@ import type { ReactNode, SVGProps } from "react";
 
 type Props = SVGProps<SVGSVGElement> & { title: string };
 
-const NAVY = "#10243a";
-const NAVY_DEEP = "#0b1b2c";
+const NAVY = "#0e2f29";
+const NAVY_DEEP = "#09201b";
 const TEAL = "var(--teal)";
 const BRASS = "#b8893b";
 const MINT = "var(--tint)";
@@ -260,7 +260,7 @@ export function GlobalIllustration({ title, ...props }: Props) {
         </clipPath>
       </defs>
       <rect width="480" height="320" rx="6" fill={NAVY} />
-      <circle cx="240" cy="160" r="112" fill="#17324d" />
+      <circle cx="240" cy="160" r="112" fill="#1b463e" />
       <g clipPath="url(#global-globe)">
         <path
           d="M150 112q22-34 62-22q30 10 12 38q-16 28-52 22q-34-6-22-38z"

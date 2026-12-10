@@ -2,10 +2,11 @@
 
 :root {
   --paper: #f6f7f5;
-  --ink: #10243a;
-  --muted: #4b5b6b;
+  --ink: #0e2f29;
+  --muted: #4a625b;
   --line: #d9dfdc;
   --brass: #b8893b;
+  --footer: #0e2f29; /* deep green behind the footer, from the same hue as the brand teal */
   --brass-bright: #e0b565;
 
   /* Brand colour (green). The variable names keep "teal" so every existing
@@ -24,6 +25,7 @@
 @theme inline {
   --color-paper: var(--paper);
   --color-ink: var(--ink);
+  --color-footer: var(--footer);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-teal: var(--teal);
@@ -713,7 +715,7 @@ input[type="range"] {
   animation: num-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 [data-style="moderate"] .result-panel {
-  box-shadow: 0 14px 30px -18px rgb(16 36 58 / 0.5);
+  box-shadow: 0 14px 30px -18px rgb(14 47 41 / 0.5);
 }
 [data-style="advanced"] .result-panel {
   border: 1px solid rgb(255 255 255 / 0.14);
