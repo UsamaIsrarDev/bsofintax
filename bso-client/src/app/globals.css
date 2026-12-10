@@ -8,8 +8,8 @@
   --brass: #b8893b;
   --brass-bright: #e0b565;
 
-  /* Theme colour (Emerald by default). The variable names keep "teal" so every existing
-     class still works; the actual hue comes from the [data-color] blocks below.
+  /* Brand colour (green). The variable names keep "teal" so every existing
+     class still works.
      The -rgb triplets feed glows and shadows: rgb(var(--teal-bright-rgb) / 0.3). */
   --teal: #17806d;
   --teal-deep: #0e5a4d;
@@ -19,30 +19,6 @@
   --teal-bright-rgb: 54 207 176;
   --tint: #e3ece8; /* very light wash of the theme colour (illustration backgrounds) */
   --glow: #7fd0c0; /* soft light shade of the theme colour (illustration highlights) */
-}
-
-/* ---------- Colour themes (set on <html data-color>) ---------- */
-
-:root[data-color="blue"] {
-  --teal: #1d5fb0;
-  --teal-deep: #143f78;
-  --teal-bright: #5ea8ff;
-  --teal-rgb: 29 95 176;
-  --teal-deep-rgb: 20 63 120;
-  --teal-bright-rgb: 94 168 255;
-  --tint: #e4ecf6;
-  --glow: #8fbcf0;
-}
-
-:root[data-color="burgundy"] {
-  --teal: #a02b4d;
-  --teal-deep: #6f1c35;
-  --teal-bright: #ff8fa8;
-  --teal-rgb: 160 43 77;
-  --teal-deep-rgb: 111 28 53;
-  --teal-bright-rgb: 255 143 168;
-  --tint: #f3e6ea;
-  --glow: #f0a3b5;
 }
 
 @theme inline {

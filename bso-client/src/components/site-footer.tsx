@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ColorSwitcher } from "@/components/color-switcher";
 import { Logo } from "@/components/logo";
 import { SocialLinks } from "@/components/social-links";
 import { StyleSwitcher } from "@/components/style-switcher";
@@ -21,7 +20,6 @@ export function SiteFooter() {
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">{footerBlurb}</p>
           <StyleSwitcher />
-          <ColorSwitcher />
         </div>
         <div>
           <p className="text-sm font-medium">Services</p>
