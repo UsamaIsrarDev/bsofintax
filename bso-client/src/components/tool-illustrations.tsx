@@ -12,7 +12,7 @@ import {
  * Shares the frame and palette with section-illustrations.tsx.
  */
 
-const MUTED = "#4b5b6b";
+const MUTED = "#4a625b";
 const BRASS_BRIGHT = "#e0b565";
 
 const caption = (x: number, label: string) => (
@@ -77,7 +77,7 @@ export function VatHeroIllustration(props: Props) {
             cx={312 + c * 44}
             cy={172 + r * 40}
             r="14"
-            fill={r === 3 && c === 2 ? BRASS : "#2a4a66"}
+            fill={r === 3 && c === 2 ? BRASS : "#346057"}
           />
         )),
       )}

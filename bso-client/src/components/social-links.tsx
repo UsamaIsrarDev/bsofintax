@@ -48,7 +48,7 @@ const glyphs: Record<SocialId, (p: GlyphProps) => ReactNode> = {
 
 const tones = {
   // For the dark footer.
-  dark: "border-white/25 text-white/80 hover:border-white hover:bg-white hover:text-ink",
+  dark: "border-white/25 text-white/80 hover:border-white hover:bg-white hover:text-teal-deep",
   // For light page sections.
   light: "border-line text-ink hover:border-teal-deep hover:bg-teal-deep hover:text-white",
 };

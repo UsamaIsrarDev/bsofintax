@@ -8,7 +8,7 @@ import { contact, site } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-ink text-white">
+    <footer className="border-t border-line bg-footer text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           {/* White plate keeps the logo's dark text and brand colours readable on the dark footer. */}

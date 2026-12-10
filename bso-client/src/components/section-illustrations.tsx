@@ -9,10 +9,10 @@ import type { ComponentType, ReactNode, SVGProps } from "react";
 export type Props = SVGProps<SVGSVGElement>;
 export type Illustration = ComponentType<Props>;
 
-export const INK = "#10243a";
+export const INK = "#0e2f29";
 export const BRASS = "#b8893b";
 export const LINE = "#d9dfdc";
-export const SLATE = "#17324d";
+export const SLATE = "#1b463e";
 
 export function Frame({
   w,
@@ -48,7 +48,7 @@ export function WhyIllustration(props: Props) {
       <rect x="40" y="36" width="400" height="170" rx="10" fill="#ffffff" stroke={LINE} />
       <path d="M40 64V46a10 10 0 0 1 10-10h380a10 10 0 0 1 10 10v18z" fill={INK} />
       {[58, 74, 90].map((cx) => (
-        <circle key={cx} cx={cx} cy="50" r="4" fill={cx === 58 ? BRASS : "#2a4a66"} />
+        <circle key={cx} cx={cx} cy="50" r="4" fill={cx === 58 ? BRASS : "#346057"} />
       ))}
       <path d="M64 186h160" stroke={INK} strokeWidth="1.5" />
       {(
@@ -184,7 +184,7 @@ function PlainEnglishSpot(props: Props) {
       <path
         d="M36 48l8-9 8 18 8-18 8 18 8-18 8 18 8-18"
         fill="none"
-        stroke="#9aa7b0"
+        stroke="#9dafaa"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -266,7 +266,7 @@ function ToolsSpot(props: Props) {
       ).map(([x, h]) => (
         <rect key={x} x={x} y={94 - h} width="12" height={h} rx="2" fill="var(--teal)" />
       ))}
-      <path d="M26 108h148l-10 12H36z" fill="#2a4a66" />
+      <path d="M26 108h148l-10 12H36z" fill="#346057" />
       <g fill="#ffffff">
         <circle cx="162" cy="38" r="10" />
         <circle cx="176" cy="32" r="13" />
@@ -470,7 +470,7 @@ export const howWeWorkIllustrations: Illustration[] = [ReviewStep, PlanStep, Run
 function PlainEnglishValue(props: Props) {
   return (
     <Frame w={240} h={150} title="A glossary crossed out next to a clearly written page" {...props}>
-      <rect x="26" y="44" width="64" height="80" rx="4" fill="#2a4a66" />
+      <rect x="26" y="44" width="64" height="80" rx="4" fill="#346057" />
       <rect x="26" y="44" width="10" height="80" rx="4" fill={INK} />
       <rect x="46" y="62" width="34" height="8" rx="3" fill={BRASS} />
       <rect x="46" y="78" width="26" height="5" rx="2.5" fill="#ffffff" opacity="0.4" />
