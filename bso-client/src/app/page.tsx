@@ -87,7 +87,7 @@ function Stat({ value, suffix, prefix = "", decimals = 0, label }: (typeof stats
   const n = useCountUp(value, inView);
   return (
     <div ref={ref} className="text-center md:text-left">
-      <p className="font-serif text-5xl tracking-tight text-ink tabular-nums">
+      <p className="font-serif text-4xl tracking-tight text-ink tabular-nums sm:text-5xl">
         {prefix}
         {n.toFixed(decimals)}
         <span className="text-teal">{suffix}</span>
@@ -161,7 +161,7 @@ function Hero() {
             {site.tagline} · {site.area}
           </p>
 
-          <h1 className="mt-6 max-w-xl font-serif text-5xl leading-[1.08] font-medium tracking-tight text-balance text-ink md:text-6xl lg:text-7xl">
+          <h1 className="mt-6 max-w-xl font-serif text-4xl leading-[1.08] font-medium tracking-tight text-balance text-ink sm:text-5xl md:text-6xl lg:text-7xl">
             Accounting that helps your business move forward.
           </h1>
 

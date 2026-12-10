@@ -22,7 +22,7 @@ export default function ContactPage() {
     <>
       <section className="mx-auto grid max-w-6xl gap-14 px-5 py-16 md:grid-cols-[1fr_1fr]">
         <div>
-          <h1 className="page-title animate-fade-up font-serif text-5xl tracking-tight">
+          <h1 className="page-title animate-fade-up font-serif text-4xl tracking-tight sm:text-5xl">
             Book a consultation
           </h1>
           <p

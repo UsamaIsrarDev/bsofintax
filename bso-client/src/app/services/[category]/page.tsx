@@ -37,7 +37,7 @@ export default async function CategoryPage({ params }: Props) {
           <CategoryIcon slug={category.slug} className="h-8 w-8" />
         </div>
         <h1
-          className="page-title animate-fade-up mt-5 font-serif text-5xl tracking-tight"
+          className="page-title animate-fade-up mt-5 font-serif text-4xl tracking-tight sm:text-5xl"
           style={{ animationDelay: "120ms" }}
         >
           {category.title}

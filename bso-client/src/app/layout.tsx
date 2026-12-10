@@ -17,7 +17,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// Runs before first paint so a saved site style or colour never flashes the default look.
 // Runs before first paint so a saved site style never flashes the default look.
 const styleScript = `try{var d=document.documentElement,s=localStorage.getItem(${JSON.stringify(
   STYLE_KEY,
