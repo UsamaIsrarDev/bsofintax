@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Newsreader } from "next/font/google";
+import { SimpleHeader } from "@/components/header-simple";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/site";
-import { DEFAULT_STYLE, STYLE_KEY, styleIds } from "@/lib/site-style";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -17,24 +16,15 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// Runs before first paint so a saved site style never flashes the default look.
-const styleScript = `try{var d=document.documentElement,s=localStorage.getItem(${JSON.stringify(
-  STYLE_KEY,
-)});if(${JSON.stringify(styleIds)}.indexOf(s)>-1)d.dataset.style=s}catch(e){}`;
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-GB"
-      data-style={DEFAULT_STYLE}
-      suppressHydrationWarning
+      data-style="simple"
       className={`${geistSans.variable} ${newsreader.variable} h-full antialiased`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: styleScript }} />
-      </head>
       <body className="flex min-h-full flex-col">
-        <SiteHeader />
+        <SimpleHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
       </body>

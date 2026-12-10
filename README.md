@@ -22,7 +22,7 @@ A modern, fast and secure replacement for the current BSO Fintax WordPress site,
 - **Services:** 6 categories and **27 service pages**, all pre-built for speed. Each page has an overview, who it is for, what we do, the process and FAQs.
 - **Islamic Finance and Global** are top-level menu items, so the firm's differentiators stand out.
 - **VAT calculator** tool with rates, formulas, common mistakes and FAQs.
-- **Choose-your-look controls:** three header styles (simple, moderate, advanced), so the client can pick a direction during the review.
+- **Simple, calm design:** one flat header and layout, with a light fade-in as sections scroll into view.
 - **Free 30-minute consultation booking.** The booking arrives by **real email** to the firm's inbox, with a calendar invite attached.
 - **Paid appointment booking** (15 paid services, 4 meeting types: Zoom, WhatsApp, Teams, In-House) with a checkout page.
 - **Contact form.** Enquiries arrive by **real email** and Reply goes straight to the visitor.
@@ -52,7 +52,7 @@ A modern, fast and secure replacement for the current BSO Fintax WordPress site,
 
 ## What we need from the client
 
-1. Approval of the overall direction, and the preferred **header style and colour**.
+1. Approval of the overall direction and **colour**.
 2. Real **contact details**, opening hours and social links.
 3. The **price list** for each bookable service.
 4. Branding files (logo, colours) if different from the current placeholders.
