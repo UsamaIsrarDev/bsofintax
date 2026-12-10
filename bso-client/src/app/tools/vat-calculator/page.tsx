@@ -24,7 +24,7 @@ export default function VatCalculatorPage() {
       <section className="mx-auto max-w-4xl px-5 py-16">
         <div className="grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
           <div>
-            <h1 className="page-title animate-fade-up font-serif text-5xl tracking-tight">
+            <h1 className="page-title animate-fade-up font-serif text-4xl tracking-tight sm:text-5xl">
               VAT calculator
             </h1>
             <p
