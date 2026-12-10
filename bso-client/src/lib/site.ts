@@ -7,9 +7,9 @@ export const site = {
 
 // Placeholder contact details for the demonstration. The firm replaces these with its own.
 export const contact = {
-  email: "hello@example.co.uk",
-  phone: "+44 (0)1932 000 000",
-  address: ["Sunbury-on-Thames", "Surrey", "United Kingdom"],
+  email: "services@bso-ft.co.uk",
+  phone: "+44 1932 783444",
+  address: ["92a Bedfont Lane", "Feltham", "TW14 9BP", "United Kingdom"],
   hours: [
     { days: "Monday to Friday", time: "9:00 am to 5:30 pm" },
     { days: "Saturday and Sunday", time: "Closed" },
