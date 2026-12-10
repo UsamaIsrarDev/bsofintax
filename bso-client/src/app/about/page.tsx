@@ -20,7 +20,7 @@ export default function AboutPage() {
     <>
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.1fr_1fr]">
         <div>
-          <h1 className="page-title animate-fade-up font-serif text-5xl tracking-tight">
+          <h1 className="page-title animate-fade-up font-serif text-4xl tracking-tight sm:text-5xl">
             About {site.name}
           </h1>
           <p

@@ -4,7 +4,7 @@ import { popularLinks } from "@/lib/content";
 export default function NotFound() {
   return (
     <section className="mx-auto max-w-3xl px-5 py-24">
-      <h1 className="page-title animate-fade-up font-serif text-5xl">Page not found</h1>
+      <h1 className="page-title animate-fade-up font-serif text-4xl sm:text-5xl">Page not found</h1>
       <p className="animate-fade-up mt-4 text-lg text-muted" style={{ animationDelay: "140ms" }}>
         That page does not exist or has moved. It may have been renamed when the site was
         reorganised, or the address may have a typo.

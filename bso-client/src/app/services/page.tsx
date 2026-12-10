@@ -154,7 +154,7 @@ export default function ServicesPage() {
       <section className="mx-auto max-w-6xl px-5 pt-16 pb-10">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>
-            <h1 className="page-title animate-fade-up font-serif text-5xl tracking-tight md:text-6xl">
+            <h1 className="page-title animate-fade-up font-serif text-4xl tracking-tight sm:text-5xl md:text-6xl">
               Services
             </h1>
             <p
