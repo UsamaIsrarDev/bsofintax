@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckoutView } from "@/components/booking/checkout";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Checkout",
   description: "Pay securely to confirm your appointment with BSO Fintax.",
-};
+  path: "/book-an-appointment/checkout",
+  index: false,
+});
 
 export default function CheckoutPage() {
   return (

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { BookingWizard } from "@/components/booking/booking-wizard";
+import { buildMetadata } from "@/lib/seo";
 import { contact } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Book an appointment",
+export const metadata: Metadata = buildMetadata({
+  title: "Book an Appointment",
   description: "Book an appointment to easily connect with our team of specialised accountants.",
-};
+  path: "/book-an-appointment",
+  index: false,
+});
 
 export default function BookAnAppointmentPage() {
   return (

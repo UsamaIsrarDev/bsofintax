@@ -10,13 +10,15 @@ import {
 } from "@/components/tool-illustrations";
 import { VatCalculator } from "@/components/vat-calculator";
 import { vatFaqs, vatFormulas, vatMistakes, vatRates } from "@/lib/content";
+import { buildMetadata } from "@/lib/seo";
 import { bookingHref } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "VAT calculator",
+export const metadata: Metadata = buildMetadata({
+  title: "UK VAT Calculator: Add or Remove VAT",
   description:
-    "Add VAT to a net amount or remove it from a gross amount at the UK standard, reduced and zero rates.",
-};
+    "Free UK VAT calculator. Add VAT to a net amount or remove it from a gross amount at the standard, reduced and zero rates.",
+  path: "/tools/vat-calculator",
+});
 
 export default function VatCalculatorPage() {
   return (

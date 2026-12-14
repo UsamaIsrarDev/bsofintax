@@ -3,10 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBanner } from "@/components/cta-banner";
 import { Faq } from "@/components/faq";
+import { JsonLd } from "@/components/json-ld";
 import { CategoryIcon, CheckIcon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { categories, faqs, getCategory } from "@/lib/services";
+import { buildMetadata } from "@/lib/seo";
+import { categorySeo } from "@/lib/seo-copy";
 import { getCategoryDetail } from "@/lib/service-details";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ category: string }> };
 
@@ -15,8 +19,14 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const category = getCategory((await params).category);
-  return { title: category?.title ?? "Services", description: category?.summary };
+  const slug = (await params).category;
+  const category = getCategory(slug);
+  const copy = categorySeo[slug];
+  return buildMetadata({
+    title: copy?.title ?? category?.title ?? "Services",
+    description: copy?.description ?? category?.summary ?? "",
+    path: `/services/${slug}`,
+  });
 }
 
 export default async function CategoryPage({ params }: Props) {
@@ -26,6 +36,13 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: category.title, path: `/services/${category.slug}` },
+        ])}
+      />
       <section className="mx-auto max-w-6xl px-5 py-16">
         <nav aria-label="Breadcrumb" className="animate-fade-up text-sm text-muted">
           <Link href="/services" className="hover:text-ink">

@@ -9,13 +9,15 @@ import { Faq } from "@/components/faq";
 import { Reveal } from "@/components/reveal";
 import { SocialLinks } from "@/components/social-links";
 import { contactFaqs, nextSteps } from "@/lib/content";
+import { buildMetadata } from "@/lib/seo";
 import { contact } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Book a consultation",
+export const metadata: Metadata = buildMetadata({
+  title: "Contact Us & Book a Consultation",
   description:
-    "Tell us about your situation and we will suggest a sensible first step. We reply within one working day.",
-};
+    "Tell us about your situation and we will suggest a sensible first step. We reply to every enquiry within one working day.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
