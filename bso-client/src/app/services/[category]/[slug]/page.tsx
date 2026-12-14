@@ -4,9 +4,13 @@ import { notFound } from "next/navigation";
 import { CtaBanner } from "@/components/cta-banner";
 import { CategoryIcon, CheckIcon } from "@/components/icons";
 import { Faq } from "@/components/faq";
+import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { categories, getService } from "@/lib/services";
+import { buildMetadata } from "@/lib/seo";
+import { serviceSeo } from "@/lib/seo-copy";
 import { bookingHref } from "@/lib/site";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/structured-data";
 import {
   commonServiceFaqs,
   getCategoryDetail,
@@ -23,7 +27,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, slug } = await params;
   const found = getService(category, slug);
-  return { title: found?.service.title ?? "Services", description: found?.service.summary };
+  const copy = serviceSeo[`${category}/${slug}`];
+  return buildMetadata({
+    title: copy?.title ?? found?.service.title ?? "Services",
+    description: copy?.description ?? found?.service.summary ?? "",
+    path: `/services/${category}/${slug}`,
+  });
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -35,9 +44,26 @@ export default async function ServicePage({ params }: Props) {
   const steps = getCategoryDetail(category.slug).process;
   const related = category.services.filter((s) => s.slug !== service.slug).slice(0, 3);
   const faqs = [...detail.faqs, ...commonServiceFaqs(service.title)];
+  const path = `/services/${category.slug}/${service.slug}`;
+  const copy = serviceSeo[`${category.slug}/${service.slug}`];
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: category.title, path: `/services/${category.slug}` },
+          { name: service.title, path },
+        ])}
+      />
+      <JsonLd
+        data={serviceJsonLd({
+          name: service.title,
+          description: copy?.description ?? service.summary,
+          path,
+        })}
+      />
       <article className="mx-auto max-w-6xl px-5 py-16">
         <nav aria-label="Breadcrumb" className="animate-fade-up text-sm text-muted">
           <Link href="/services" className="hover:text-ink">
