@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { FreeConsultationWizard } from "@/components/booking/free-consultation-wizard";
+import { buildMetadata } from "@/lib/seo";
 import { contact } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Book a free consultation",
+export const metadata: Metadata = buildMetadata({
+  title: "Book a Free Consultation",
   description: "Book a free 30-minute consultation with our team of specialised accountants.",
-};
+  path: "/book-free-consultation",
+  index: false,
+});
 
 export default function BookFreeConsultationPage() {
   return (

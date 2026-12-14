@@ -5,13 +5,15 @@ import { LedgerIllustration } from "@/components/illustrations";
 import { Reveal } from "@/components/reveal";
 import { valueIllustrations } from "@/components/section-illustrations";
 import { aboutValues, commitments, credentials, story, team } from "@/lib/content";
+import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = buildMetadata({
+  title: "About Our Accountancy Firm",
   description:
     "Chartered Certified Accountants serving Spelthorne and the wider UK, with a named accountant, fixed fees and plain-English advice.",
-};
+  path: "/about",
+});
 
 const valueIcons = [MessageIcon, PersonIcon, ScaleIcon];
 
