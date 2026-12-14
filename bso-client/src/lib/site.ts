@@ -1,15 +1,32 @@
+// Public address of the site. Server-side only (metadata, sitemap, structured data).
+// Order: NEXT_PUBLIC_SITE_URL, then the Vercel production domain, then localhost.
+const rawUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const site = {
   name: "BSO Fintax",
   tagline: "Chartered Certified Accountants",
   area: "Spelthorne and the wider UK",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: rawUrl.replace(/\/+$/, ""),
 };
+
+// Placeholder postal address for the demonstration. Also feeds the structured data (JSON-LD),
+// so it must match the firm's Google Business Profile exactly once the real address is known.
+export const postal = {
+  street: "92a Bedfont Lane",
+  locality: "Feltham",
+  postcode: "TW14 9BP",
+  country: "GB",
+} as const;
 
 // Placeholder contact details for the demonstration. The firm replaces these with its own.
 export const contact = {
   email: "services@bso-ft.co.uk",
   phone: "+44 1932 783444",
-  address: ["92a Bedfont Lane", "Feltham", "TW14 9BP", "United Kingdom"],
+  address: [postal.street, postal.locality, postal.postcode, "United Kingdom"],
   hours: [
     { days: "Monday to Friday", time: "9:00 am to 5:30 pm" },
     { days: "Saturday and Sunday", time: "Closed" },
