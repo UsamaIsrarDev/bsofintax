@@ -6,11 +6,12 @@ A modern, fast and secure replacement for the current BSO Fintax WordPress site,
 | ------------- | --------------------------------------------------------------------- |
 | **Live demo** | https://bso-client.vercel.app                                         |
 | **Status**    | Demo build complete, **awaiting client review and approval**          |
-| **Version**   | 1.1 (9 December 2026)                                                 |
+| **Version**   | 1.2 (14 December 2026)                                                |
 | **Next step** | Client approval, then Phase 2 (see [Next steps](#next-steps-phase-2)) |
 | **Full docs** | [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md)      |
+| **SEO plan**  | [`docs/SEO_STRATEGY.md`](docs/SEO_STRATEGY.md)                        |
 
-> The demo is hidden from search engines on purpose (`noindex`), so it cannot compete with the firm's real website while it is being reviewed.
+> The demo is hidden from search engines on purpose, so it cannot compete with the firm's real website while it is being reviewed. Indexing turns on only when `ALLOW_INDEXING=true` is set on the Production deployment at launch.
 
 ---
 
@@ -27,6 +28,7 @@ A modern, fast and secure replacement for the current BSO Fintax WordPress site,
 - **Paid appointment booking** (15 paid services, 4 meeting types: Zoom, WhatsApp, Teams, In-House) with a checkout page.
 - **Contact form.** Enquiries arrive by **real email** and Reply goes straight to the visitor.
 - **Security basics:** secrets kept on the server only, spam trap on the booking and contact forms, input checks, and no card details ever sent to our server.
+- **SEO foundation:** unique titles and descriptions for every page, canonical URLs, Open Graph and Twitter share cards with a generated image, `sitemap.xml` (38 pages), `robots.txt`, and structured data (JSON-LD) for the firm, breadcrumbs and services. Booking and checkout pages are kept out of search. Everything stays hidden until the launch switch is turned on. See [`docs/SEO_STRATEGY.md`](docs/SEO_STRATEGY.md).
 - **Quality checks:** automatic lint, type check, formatting and build on every pull request.
 
 ### Working as a demonstration only
@@ -43,7 +45,7 @@ A modern, fast and secure replacement for the current BSO Fintax WordPress site,
 
 - Insights / blog, Corporation Tax estimator and UK Tax Calendar (planned in the original scope, not in this demo).
 - Privacy policy, terms, cookie consent and accessibility statement.
-- Sitemap, structured data (JSON-LD), social-share images and the old-site redirect map.
+- The old-site redirect map, and SEO content that needs the client (real address, per-service copy, reviews, Google Business Profile).
 - Automated tests and a measured Lighthouse report.
 - Content management for staff, and a database.
 - The Compliance category page has no service pages under it yet.
@@ -68,19 +70,19 @@ Once the client approves the demo, the work moves from "demonstration" to "ready
 
 > **How to read this table.** Estimates are in **working days for one full-stack developer** and are indicative. They are confirmed after the client's decisions above. Cost = days × the agreed daily rate.
 
-| #   | Work package                  | What the client gets                                                                                   | Time                                           | Cost      |
-| --- | ----------------------------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | --------- |
-| 1   | **Real payments**             | Stripe checkout, payment confirmation, customer receipt and confirmation emails, refunds handling      | 4 to 6 days                                    | £____     |
-| 2   | **Real booking system**       | Database, real availability set by the firm, no double bookings, calendar invites to both sides        | 5 to 7 days                                    | £____     |
-| 3   | **Content management**        | Staff can edit services, prices, FAQs and text without a developer                                     | 5 to 8 days                                    | £____     |
-| 4   | **Insights (blog)**           | Article list, tags, search, article pages                                                              | 3 to 4 days                                    | £____     |
-| 5   | **More tools**                | Corporation Tax estimator and UK Tax Calendar                                                          | 3 days                                         | £____     |
-| 6   | **Legal and compliance**      | Privacy policy, terms, cookie consent, accessibility statement                                         | 2 days                                         | £____     |
-| 7   | **SEO and migration prep**    | Sitemap, structured data, share images, redirects from old WordPress URLs, `noindex` removed at launch | 2 to 3 days                                    | £____     |
-| 8   | **Testing and accessibility** | Automated tests, accessibility audit, cross-browser and mobile checks                                  | 3 days                                         | £____     |
-| 9   | **Security hardening**        | Rate limiting, bot protection, security headers, dependency scanning                                   | 1 to 2 days                                    | £____     |
-| 10  | **Launch**                    | Domain cut-over, Search Console, monitoring, handover and training                                     | 1 to 2 days                                    | £____     |
-|     | **Total**                     |                                                                                                        | **about 29 to 40 working days (6 to 8 weeks)** | **£____** |
+| #   | Work package                  | What the client gets                                                                                                | Time                                           | Cost      |
+| --- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | --------- |
+| 1   | **Real payments**             | Stripe checkout, payment confirmation, customer receipt and confirmation emails, refunds handling                   | 4 to 6 days                                    | £____     |
+| 2   | **Real booking system**       | Database, real availability set by the firm, no double bookings, calendar invites to both sides                     | 5 to 7 days                                    | £____     |
+| 3   | **Content management**        | Staff can edit services, prices, FAQs and text without a developer                                                  | 5 to 8 days                                    | £____     |
+| 4   | **Insights (blog)**           | Article list, tags, search, article pages                                                                           | 3 to 4 days                                    | £____     |
+| 5   | **More tools**                | Corporation Tax estimator and UK Tax Calendar                                                                       | 3 days                                         | £____     |
+| 6   | **Legal and compliance**      | Privacy policy, terms, cookie consent, accessibility statement                                                      | 2 days                                         | £____     |
+| 7   | **SEO and migration prep**    | Redirects from old WordPress URLs, real address and copy in the markup, Search Console, `noindex` removed at launch | 2 to 3 days                                    | £____     |
+| 8   | **Testing and accessibility** | Automated tests, accessibility audit, cross-browser and mobile checks                                               | 3 days                                         | £____     |
+| 9   | **Security hardening**        | Rate limiting, bot protection, security headers, dependency scanning                                                | 1 to 2 days                                    | £____     |
+| 10  | **Launch**                    | Domain cut-over, Search Console, monitoring, handover and training                                                  | 1 to 2 days                                    | £____     |
+|     | **Total**                     |                                                                                                                     | **about 29 to 40 working days (6 to 8 weeks)** | **£____** |
 
 **Suggested order:** 1 + 2 + 9 first (so the site can take real bookings), then 3 + 4 + 5, then 6 + 7 + 8 + 10 for launch. Each group ends with something the client can see and approve.
 
@@ -124,15 +126,16 @@ npm run dev              # http://localhost:3000
 
 Secrets live in `bso-client/.env` locally and in **Vercel → Settings → Environment Variables** when deployed. `.env` is never committed.
 
-| Variable               | Secret? | Purpose                                                           |
-| ---------------------- | ------- | ----------------------------------------------------------------- |
-| `SMTP_HOST`            | Yes     | Mail server address                                               |
-| `SMTP_PORT`            | No      | Mail server port (default 587)                                    |
-| `SMTP_USER`            | Yes     | Mail account username                                             |
-| `SMTP_PASS`            | **Yes** | Mail account password (use an app password)                       |
-| `MAIL_FROM`            | No      | Sender shown on emails (optional)                                 |
-| `FREE_CONSULTATION_TO` | Yes     | Inbox that receives bookings, test payments and contact enquiries |
-| `NEXT_PUBLIC_SITE_URL` | No      | Public website address (visible in the browser)                   |
+| Variable               | Secret? | Purpose                                                                              |
+| ---------------------- | ------- | ------------------------------------------------------------------------------------ |
+| `SMTP_HOST`            | Yes     | Mail server address                                                                  |
+| `SMTP_PORT`            | No      | Mail server port (default 587)                                                       |
+| `SMTP_USER`            | Yes     | Mail account username                                                                |
+| `SMTP_PASS`            | **Yes** | Mail account password (use an app password)                                          |
+| `MAIL_FROM`            | No      | Sender shown on emails (optional)                                                    |
+| `FREE_CONSULTATION_TO` | Yes     | Inbox that receives bookings, test payments and contact enquiries                    |
+| `NEXT_PUBLIC_SITE_URL` | No      | Public website address (visible in the browser)                                      |
+| `ALLOW_INDEXING`       | No      | Set to `true` on Production at launch to allow search engines. Leave unset otherwise |
 
 Rules: never add `NEXT_PUBLIC_` to a secret, never commit `.env`, and rotate the password straight away if it is ever shared. In Vercel, mark `SMTP_PASS` as **Sensitive** and redeploy after any change.
 
