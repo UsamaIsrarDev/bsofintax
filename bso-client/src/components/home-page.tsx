@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { CtaBanner } from "@/components/cta-banner";
@@ -206,12 +207,17 @@ function Hero() {
               transition: "transform 220ms ease-out",
             }}
           >
-            <div
+            {/* next/image serves AVIF/WebP at the right size and, with priority, preloads the first
+                picture so it is found early. This is the LCP element of the home page. */}
+            <Image
               key={active.image}
-              role="img"
-              aria-label={active.alt}
-              className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-[1.04]"
-              style={{ backgroundImage: `url("${active.image}")` }}
+              src={active.image}
+              alt={active.alt}
+              fill
+              priority={activeVisual === 0}
+              quality={70}
+              sizes="(min-width: 768px) 580px, 100vw"
+              className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/5 to-transparent" />
             <div

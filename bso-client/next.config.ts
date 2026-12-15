@@ -21,6 +21,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return legacyRedirects.map((r) => ({ ...r, permanent: true }));
   },
+  // Hero pictures come from Unsplash and are resized and converted by next/image.
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+    formats: ["image/avif", "image/webp"],
+    qualities: [70],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
