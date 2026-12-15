@@ -82,8 +82,13 @@ check(
 
 const nf = await get("/this-page-does-not-exist");
 check("unknown URL returns 404", nf.res.status === 404, String(nf.res.status));
-const badSlug = await get("/services/taxation/not-a-real-service");
-check("unknown service returns 404", badSlug.res.status === 404, String(badSlug.res.status));
+// With Cache Components these pages are streamed, so Next.js answers 200 and adds a noindex tag
+// instead of a 404. Either way the URL stays out of Google, so both are accepted.
+for (const path of ["/services/taxation/not-a-real-service", "/services/not-a-real-category"]) {
+  const r = await get(path);
+  const hidden = r.res.status === 404 || /noindex/i.test(tag(r.text, "robots"));
+  check(`unknown URL ${path} is a 404 or noindex`, hidden, String(r.res.status));
+}
 for (const [from, to] of [
   ["/about-us/", "/about"],
   ["/taxation/taxation-vat/", "/services/taxation/vat"],
