@@ -38,6 +38,7 @@ The demo is built, deployed on Vercel and passing CI. It is ready for the client
 | Security basics           | Done   | Secrets server-side only, input validation, header-injection protection, no card data sent to the server |
 | CI / workflow             | Done   | GitHub Actions (lint, typecheck, format, build), Husky, lint-staged, commitlint, Vercel previews         |
 | SEO foundation            | Done   | Titles, descriptions, canonicals, Open Graph, `sitemap.xml`, JSON-LD, noindex on booking pages           |
+| Legacy redirects          | Done   | 36 old WordPress URLs redirect (308) to the new pages; spam URLs are left to 404                         |
 | Demo safeguard            | Done   | `ALLOW_INDEXING` switch: meta `noindex`, `X-Robots-Tag` header and `robots.txt` disallow all until set   |
 
 ### Demonstration-only behaviour (must change for go-live)
@@ -53,7 +54,7 @@ The demo is built, deployed on Vercel and passing CI. It is ready for the client
 
 ### Not built (planned in the original scope)
 
-Insights / MDX blog, Corporation Tax estimator, UK Tax Calendar, legacy-URL redirect map, privacy / terms pages, cookie consent, unit and E2E tests, measured Lighthouse report. The **Compliance** category page exists but has no service pages beneath it yet.
+Insights / MDX blog, Corporation Tax estimator, UK Tax Calendar, privacy / terms pages, cookie consent, unit and E2E tests, measured Lighthouse report. The **Compliance** category page exists but has no service pages beneath it yet.
 
 ### Open items
 
@@ -348,7 +349,7 @@ One of the explicit objectives is to demonstrate rendering techniques. Each page
 /not-found                          Custom 404
 ```
 
-**As built route map.** Implemented: `/`, `/about`, `/contact`, `/services`, `/services/[category]` (6), `/services/[category]/[slug]` (27), `/tools/vat-calculator`, `/book-free-consultation`, `/book-an-appointment`, `/book-an-appointment/checkout`, `/robots.txt`, `/sitemap.xml`, `/opengraph-image`, `/twitter-image`, custom 404, and the API routes `/api/free-consultation`, `/api/checkout`, `/api/contact`. Booking is at `/book-an-appointment` (the plan called it `/book-consultation`). Not yet built: `/insights/*`, `/tools/corporation-tax`, `/tools/tax-calendar`, `/privacy-policy`, `/terms`, legacy redirects.
+**As built route map.** Implemented: `/`, `/about`, `/contact`, `/services`, `/services/[category]` (6), `/services/[category]/[slug]` (27), `/tools/vat-calculator`, `/book-free-consultation`, `/book-an-appointment`, `/book-an-appointment/checkout`, `/robots.txt`, `/sitemap.xml`, `/opengraph-image`, `/twitter-image`, custom 404, and the API routes `/api/free-consultation`, `/api/checkout`, `/api/contact`. Booking is at `/book-an-appointment` (the plan called it `/book-consultation`). Not yet built: `/insights/*`, `/tools/corporation-tax`, `/tools/tax-calendar`, `/privacy-policy`, `/terms`.
 
 > Islamic Finance and Global are **top-level nav items** that link to their category pages, even though they live under `/services/*` — this keeps the URL scheme consistent while giving the differentiators prominence.
 
@@ -719,7 +720,7 @@ _(Dates are placeholders — replace with the real start date.)_
 - Clean, human-readable URLs and a documented redirect map from legacy URLs.
 - **Demo safeguard:** while this is a sample, set `robots: { index: false, follow: false }` and send `X-Robots-Tag: noindex` so the demo doesn't compete with the client's real domain. Remove this only at real launch.
 
-**As built (v1.2).** `lib/seo.ts` holds the `ALLOW_INDEXING` switch and `buildMetadata()`, which sets title, description, canonical, Open Graph and Twitter tags for each page. Copy for the 6 categories and 27 services is in `lib/seo-copy.ts`. `lib/structured-data.ts` builds `AccountingService`, `WebSite`, `BreadcrumbList` and `Service` markup from `lib/site.ts`, rendered by `components/json-ld.tsx`. `sitemap.ts` lists 38 indexable URLs. Booking, free-consultation and checkout pages are `noindex`. `FAQPage` markup is deliberately not used and review markup waits for real reviews. Still open: the legacy redirect map, a canonical tag for the home page and `/services` (both client components), and the launch checklist in [`SEO_STRATEGY.md`](SEO_STRATEGY.md).
+**As built (v1.2).** `lib/seo.ts` holds the `ALLOW_INDEXING` switch and `buildMetadata()`, which sets title, description, canonical, Open Graph and Twitter tags for each page. Copy for the 6 categories and 27 services is in `lib/seo-copy.ts`. `lib/structured-data.ts` builds `AccountingService`, `WebSite`, `BreadcrumbList` and `Service` markup from `lib/site.ts`, rendered by `components/json-ld.tsx`. `sitemap.ts` lists 38 indexable URLs. Booking, free-consultation and checkout pages are `noindex`. `FAQPage` markup is deliberately not used and review markup waits for real reviews. Legacy URLs are redirected from `lib/legacy-redirects.ts` (see ADR-013). Still open: a canonical tag for the home page and `/services` (both client components), and the launch checklist in [`SEO_STRATEGY.md`](SEO_STRATEGY.md).
 
 ### 14.2 Performance
 
@@ -818,20 +819,21 @@ _(Dates are placeholders — replace with the real start date.)_
 
 Short log; full entries are kept in `docs/DECISIONS.md`.
 
-| ADR     | Decision                                                                                                                                                                                                                            | Status                               |
-| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| ADR-001 | Use Next.js App Router with TypeScript                                                                                                                                                                                              | Accepted                             |
-| ADR-002 | Frontend-only; content in typed files + MDX                                                                                                                                                                                         | Accepted                             |
-| ADR-003 | `/services/[category]/[slug]` URL scheme, with a legacy redirect map                                                                                                                                                                | Accepted                             |
-| ADR-004 | Tailwind CSS + Radix/shadcn primitives                                                                                                                                                                                              | Accepted                             |
-| ADR-005 | Forms are mocked with zod validation; no submission backend in the sample                                                                                                                                                           | Accepted                             |
-| ADR-006 | Tax Calendar uses SSR purely to demonstrate dynamic rendering                                                                                                                                                                       | Accepted                             |
-| ADR-007 | `noindex` on the demo deployment                                                                                                                                                                                                    | Accepted                             |
-| ADR-008 | Tax rates centralised in `tax-config.ts` with review dates                                                                                                                                                                          | Accepted _(not yet implemented)_     |
-| ADR-009 | Superseding ADR-005: forms send real email through SMTP (`nodemailer`) from three Next.js route handlers; all mail goes to one team inbox and the visitor's address is Reply-To only                                                | Accepted (v1.1)                      |
-| ADR-010 | Checkout is a test checkout: only the `4242` test card is accepted, card fields never leave the browser, any other card is cleared and the visitor is sent to `/contact`, and the team is emailed a booking marked `[TEST PAYMENT]` | Accepted (v1.1), replaced in Phase 2 |
-| ADR-011 | `typecheck` runs `next typegen` first, because `LayoutProps` is generated and a fresh CI checkout does not have it                                                                                                                  | Accepted (v1.1)                      |
-| ADR-012 | Indexing is off unless `ALLOW_INDEXING=true` (Production only). One switch drives the meta tag, `X-Robots-Tag` header and `robots.txt`. Replaces the fixed `noindex` of ADR-007 at launch                                           | Accepted (v1.2)                      |
+| ADR     | Decision                                                                                                                                                                                                                                                                   | Status                               |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| ADR-001 | Use Next.js App Router with TypeScript                                                                                                                                                                                                                                     | Accepted                             |
+| ADR-002 | Frontend-only; content in typed files + MDX                                                                                                                                                                                                                                | Accepted                             |
+| ADR-003 | `/services/[category]/[slug]` URL scheme, with a legacy redirect map                                                                                                                                                                                                       | Accepted                             |
+| ADR-004 | Tailwind CSS + Radix/shadcn primitives                                                                                                                                                                                                                                     | Accepted                             |
+| ADR-005 | Forms are mocked with zod validation; no submission backend in the sample                                                                                                                                                                                                  | Accepted                             |
+| ADR-006 | Tax Calendar uses SSR purely to demonstrate dynamic rendering                                                                                                                                                                                                              | Accepted                             |
+| ADR-007 | `noindex` on the demo deployment                                                                                                                                                                                                                                           | Accepted                             |
+| ADR-008 | Tax rates centralised in `tax-config.ts` with review dates                                                                                                                                                                                                                 | Accepted _(not yet implemented)_     |
+| ADR-009 | Superseding ADR-005: forms send real email through SMTP (`nodemailer`) from three Next.js route handlers; all mail goes to one team inbox and the visitor's address is Reply-To only                                                                                       | Accepted (v1.1)                      |
+| ADR-010 | Checkout is a test checkout: only the `4242` test card is accepted, card fields never leave the browser, any other card is cleared and the visitor is sent to `/contact`, and the team is emailed a booking marked `[TEST PAYMENT]`                                        | Accepted (v1.1), replaced in Phase 2 |
+| ADR-011 | `typecheck` runs `next typegen` first, because `LayoutProps` is generated and a fresh CI checkout does not have it                                                                                                                                                         | Accepted (v1.1)                      |
+| ADR-012 | Indexing is off unless `ALLOW_INDEXING=true` (Production only). One switch drives the meta tag, `X-Robots-Tag` header and `robots.txt`. Replaces the fixed `noindex` of ADR-007 at launch                                                                                  | Accepted (v1.2)                      |
+| ADR-013 | Old WordPress URLs redirect with 308 from `next.config.ts` (data in `lib/legacy-redirects.ts`). `skipTrailingSlashRedirect` is on so old trailing-slash URLs take one hop; canonical tags cover the duplicate `/x` and `/x/`. Spam URLs on the old site are not redirected | Accepted (v1.2)                      |
 
 ---
 
@@ -843,19 +845,19 @@ If the client approves the direction:
 
 Estimates are in **working days for one full-stack developer**. They are indicative and are confirmed once the client's open items (O1–O6) are answered. **Cost = days × the agreed daily rate**; fill the cost column when the rate is agreed.
 
-| #   | Work package              | Deliverables                                                                                                                                     | Time                                 | Cost      |
-| --- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ | --------- |
-| 1   | Real payments             | Payment provider checkout (e.g. Stripe), webhooks, payment confirmation, customer receipt and confirmation emails, refund handling               | 4–6 days                             | £____     |
-| 2   | Real booking system       | Database, availability managed by the firm, double-booking protection, calendar invites to both sides, cancellation/reschedule rules             | 5–7 days                             | £____     |
-| 3   | Content management        | Headless CMS (or admin area) so staff edit services, prices, FAQs and copy                                                                       | 5–8 days                             | £____     |
-| 4   | Insights (blog)           | Article list, tags, search, article pages, `Article` structured data                                                                             | 3–4 days                             | £____     |
-| 5   | More tools                | Corporation Tax estimator, UK Tax Calendar (rates in a dated config file)                                                                        | 3 days                               | £____     |
-| 6   | Legal and compliance      | Privacy policy, terms, cookie consent, accessibility statement                                                                                   | 2 days                               | £____     |
-| 7   | SEO and migration prep    | Redirect map from old WordPress URLs, real address and copy in the markup, Search Console, remove `noindex` at launch (foundation built in v1.2) | 2–3 days                             | £____     |
-| 8   | Testing and accessibility | Vitest + Playwright suites, axe audit, Lighthouse report, cross-browser and mobile checks                                                        | 3 days                               | £____     |
-| 9   | Security hardening        | Rate limiting, bot protection (e.g. Turnstile), security headers / CSP, dependency scanning                                                      | 1–2 days                             | £____     |
-| 10  | Launch                    | Domain cut-over, Search Console, monitoring and error tracking, handover and training                                                            | 1–2 days                             | £____     |
-|     | **Total**                 |                                                                                                                                                  | **≈ 29–40 working days (6–8 weeks)** | **£____** |
+| #   | Work package              | Deliverables                                                                                                                         | Time                                 | Cost      |
+| --- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ | --------- |
+| 1   | Real payments             | Payment provider checkout (e.g. Stripe), webhooks, payment confirmation, customer receipt and confirmation emails, refund handling   | 4–6 days                             | £____     |
+| 2   | Real booking system       | Database, availability managed by the firm, double-booking protection, calendar invites to both sides, cancellation/reschedule rules | 5–7 days                             | £____     |
+| 3   | Content management        | Headless CMS (or admin area) so staff edit services, prices, FAQs and copy                                                           | 5–8 days                             | £____     |
+| 4   | Insights (blog)           | Article list, tags, search, article pages, `Article` structured data                                                                 | 3–4 days                             | £____     |
+| 5   | More tools                | Corporation Tax estimator, UK Tax Calendar (rates in a dated config file)                                                            | 3 days                               | £____     |
+| 6   | Legal and compliance      | Privacy policy, terms, cookie consent, accessibility statement                                                                       | 2 days                               | £____     |
+| 7   | SEO and migration prep    | Real address and copy in the markup, Search Console, remove `noindex` at launch (foundation and redirect map built in v1.2)          | 2–3 days                             | £____     |
+| 8   | Testing and accessibility | Vitest + Playwright suites, axe audit, Lighthouse report, cross-browser and mobile checks                                            | 3 days                               | £____     |
+| 9   | Security hardening        | Rate limiting, bot protection (e.g. Turnstile), security headers / CSP, dependency scanning                                          | 1–2 days                             | £____     |
+| 10  | Launch                    | Domain cut-over, Search Console, monitoring and error tracking, handover and training                                                | 1–2 days                             | £____     |
+|     | **Total**                 |                                                                                                                                      | **≈ 29–40 working days (6–8 weeks)** | **£____** |
 
 **Suggested order.** Stage A: packages 1, 2 and 9 (the site can take real bookings and payments). Stage B: 3, 4 and 5 (staff can run the content). Stage C: 6, 7, 8 and 10 (launch readiness). Each stage ends with a demoable, approvable increment. Packages 3–5 can run in parallel with a second developer.
 
@@ -915,7 +917,7 @@ Estimates are in **working days for one full-stack developer**. They are indicat
 | ------- | ---------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1.0     | _fill on commit_ | Usama  | Initial documentation: scope, architecture, rendering strategy, modules, standards                                                                                                                                                                                                              |
 | 1.1     | 9 Dec 2026       | Usama  | Added Project Status. Documented as-built stack, routes and server side (email API routes, shared `lib/mail.ts`). Test checkout behaviour. Environment variables and secret-handling rules. ADR-009 to ADR-011. Phase 2 work packages with time estimates and cost template. Fixed CI typecheck |
-| 1.2     | 14 Dec 2026      | Usama  | Built the SEO foundation: metadata helper, `ALLOW_INDEXING` launch switch, titles and descriptions, canonicals, Open Graph images, `sitemap.xml`, JSON-LD, noindex on booking pages. Added `SEO_STRATEGY.md`. ADR-012. Status, routes and env tables updated                                    |
+| 1.2     | 14 Dec 2026      | Usama  | Built the SEO foundation: metadata helper, `ALLOW_INDEXING` launch switch, titles and descriptions, canonicals, Open Graph images, `sitemap.xml`, JSON-LD, noindex on booking pages. Added `SEO_STRATEGY.md`. Legacy redirect map. ADR-012 and ADR-013. Status, routes and env tables updated   |
 
 ---
 

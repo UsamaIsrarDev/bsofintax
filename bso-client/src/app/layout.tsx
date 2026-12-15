@@ -17,8 +17,8 @@ const homeDescription =
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  // The home page is a client component and cannot export its own metadata, so it uses this
-  // default. Every other page sets its own title through buildMetadata() in lib/seo.ts.
+  // The home page uses this title and description (app/page.tsx only adds the canonical).
+  // Every other page sets its own through buildMetadata() in lib/seo.ts.
   title: { default: homeTitle, template: `%s | ${site.name}` },
   description: homeDescription,
   applicationName: site.name,
