@@ -11,7 +11,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint:fix": "eslint . --fix",
-    "prepare": "cd .. && husky bso-client/.husky"
+    "prepare": "cd .. && husky bso-client/.husky",
+    "seo:audit": "node scripts/seo-audit.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
