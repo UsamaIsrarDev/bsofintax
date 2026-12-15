@@ -10,6 +10,7 @@ A modern, fast and secure replacement for the current BSO Fintax WordPress site,
 | **Next step** | Client approval, then Phase 2 (see [Next steps](#next-steps-phase-2)) |
 | **Full docs** | [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md)      |
 | **SEO plan**  | [`docs/SEO_STRATEGY.md`](docs/SEO_STRATEGY.md)                        |
+| **Reports**   | [`docs/SEO_TOOLS_AND_REPORTS.md`](docs/SEO_TOOLS_AND_REPORTS.md)      |
 
 > The demo is hidden from search engines on purpose, so it cannot compete with the firm's real website while it is being reviewed. Indexing turns on only when `ALLOW_INDEXING=true` is set on the Production deployment at launch.
 
@@ -114,13 +115,16 @@ npm run dev              # http://localhost:3000
 
 ### Scripts
 
-| Command                       | What it does                                     |
-| ----------------------------- | ------------------------------------------------ |
-| `npm run dev`                 | Start the dev server                             |
-| `npm run build` / `npm start` | Production build and server                      |
-| `npm run lint`                | ESLint                                           |
-| `npm run typecheck`           | Generates Next route types, then runs TypeScript |
-| `npm run format:check`        | Prettier check (`npm run format` fixes it)       |
+| Command                       | What it does                                      |
+| ----------------------------- | ------------------------------------------------- |
+| `npm run dev`                 | Start the dev server                              |
+| `npm run build` / `npm start` | Production build and server                       |
+| `npm run lint`                | ESLint                                            |
+| `npm run typecheck`           | Generates Next route types, then runs TypeScript  |
+| `npm run format:check`        | Prettier check (`npm run format` fixes it)        |
+| `npm run seo:audit`           | Checks titles, canonicals, redirects and schema   |
+| `npm run report:lighthouse`   | Lighthouse report (add `:desktop` for desktop)    |
+| `npm run report:pagespeed`    | PageSpeed Insights report: `-- https://your-site` |
 
 ### Environment variables
 

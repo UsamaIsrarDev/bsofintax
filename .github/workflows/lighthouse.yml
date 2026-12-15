@@ -1,0 +1,45 @@
+name: Lighthouse
+on:
+  pull_request:
+    paths:
+      - "bso-client/**"
+      - ".github/workflows/lighthouse.yml"
+  workflow_dispatch:
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HUSKY: 0
+      # Test the site in "live" mode, so the SEO checks are not blocked by the demo noindex switch.
+      ALLOW_INDEXING: "true"
+      NEXT_PUBLIC_SITE_URL: https://www.bso-ft.co.uk
+    defaults:
+      run:
+        working-directory: bso-client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: bso-client/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Lighthouse (mobile, 3 runs per page)
+        run: npx lhci autorun --collect.settings.chromeFlags="--no-sandbox --headless=new"
+      - name: Lighthouse (desktop, 1 run per page)
+        run: >
+          npx lhci autorun --collect.settings.preset=desktop --collect.numberOfRuns=1
+          --upload.outputDir=./reports/lighthouse/desktop
+          --collect.settings.chromeFlags="--no-sandbox --headless=new"
+      - name: Build the summary table
+        if: always()
+        run: |
+          npm run report:summary
+          cat reports/lighthouse/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: bso-client/reports/lighthouse

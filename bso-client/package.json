@@ -12,7 +12,14 @@
     "format:check": "prettier --check .",
     "lint:fix": "eslint . --fix",
     "prepare": "cd .. && husky bso-client/.husky",
-    "seo:audit": "node scripts/seo-audit.mjs"
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "lh:build": "cross-env ALLOW_INDEXING=true NEXT_PUBLIC_SITE_URL=https://www.bso-ft.co.uk next build",
+    "lh:run": "cross-env ALLOW_INDEXING=true NEXT_PUBLIC_SITE_URL=https://www.bso-ft.co.uk lhci autorun",
+    "lh:run:desktop": "cross-env ALLOW_INDEXING=true NEXT_PUBLIC_SITE_URL=https://www.bso-ft.co.uk lhci autorun --collect.settings.preset=desktop --upload.outputDir=./reports/lighthouse/desktop",
+    "report:lighthouse": "npm run lh:build && npm run lh:run && npm run report:summary",
+    "report:lighthouse:desktop": "npm run lh:build && npm run lh:run:desktop && npm run report:summary",
+    "report:summary": "node scripts/lighthouse-summary.mjs",
+    "report:pagespeed": "node scripts/pagespeed-report.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -23,11 +30,13 @@
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@lhci/cli": "^0.17.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cross-env": "^10.1.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "eslint-config-prettier": "^10.1.9",
