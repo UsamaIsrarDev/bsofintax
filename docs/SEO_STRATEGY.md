@@ -1,10 +1,10 @@
 # BSO Fintax: SEO Strategy and Launch Checklist
 
-| | |
-| --- | --- |
-| **Status** | Technical foundation built (this document, v1.0). Content, local SEO and migration steps need the client. |
-| **Owner** | Usama (Jeftrend) |
-| **Related** | `PROJECT_DOCUMENTATION.md` section 14 and Phase 2 work package 7 |
+|             |                                                                                                           |
+| ----------- | --------------------------------------------------------------------------------------------------------- |
+| **Status**  | Technical foundation built (this document, v1.0). Content, local SEO and migration steps need the client. |
+| **Owner**   | Usama (Jeftrend)                                                                                          |
+| **Related** | `PROJECT_DOCUMENTATION.md` section 14 and Phase 2 work package 7                                          |
 
 SEO for a firm like this has four layers. Each one depends on the one before it, so work in this order:
 **1. Technical foundation** (can search engines read and trust the site) →
@@ -16,17 +16,17 @@ SEO for a firm like this has four layers. Each one depends on the one before it,
 
 ## 1. What is in place now (technical foundation)
 
-| Area | Implementation | File |
-| --- | --- | --- |
-| Launch switch | `ALLOW_INDEXING=true` turns indexing on. Anything else keeps the site hidden (meta noindex, `X-Robots-Tag` header, `robots.txt` disallow). | `lib/seo.ts`, `next.config.ts`, `robots.ts`, `layout.tsx` |
-| Titles and descriptions | Unique per page. Pattern: `Page title \| BSO Fintax`, 60 characters or fewer in total. Written for the 6 categories and all 27 services. | `lib/seo-copy.ts`, `lib/seo.ts` |
-| Canonical URLs | Every page except the home page (see section 9). | `buildMetadata()` in `lib/seo.ts` |
-| Open Graph and Twitter | Title, description, `en_GB` locale, generated 1200x630 share image. | `lib/seo.ts`, `opengraph-image.tsx`, `twitter-image.tsx` |
-| `sitemap.xml` | 38 indexable URLs. Booking, checkout and API are excluded. | `sitemap.ts` |
-| `robots.txt` | Live mode allows everything except `/api/` and lists the sitemap. | `robots.ts` |
-| Structured data (JSON-LD) | `AccountingService` + `WebSite` on every page. `BreadcrumbList` on category and service pages. `Service` on service pages. All built from `lib/site.ts`. | `lib/structured-data.ts`, `components/json-ld.tsx` |
-| Keep transactional pages out of search | Booking, free-consultation and checkout pages carry `noindex, follow`. | `buildMetadata({ index: false })` |
-| Language | `lang="en-GB"`, `og:locale en_GB`. | `layout.tsx` |
+| Area                                   | Implementation                                                                                                                                           | File                                                      |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Launch switch                          | `ALLOW_INDEXING=true` turns indexing on. Anything else keeps the site hidden (meta noindex, `X-Robots-Tag` header, `robots.txt` disallow).               | `lib/seo.ts`, `next.config.ts`, `robots.ts`, `layout.tsx` |
+| Titles and descriptions                | Unique per page. Pattern: `Page title \| BSO Fintax`, 60 characters or fewer in total. Written for the 6 categories and all 27 services.                 | `lib/seo-copy.ts`, `lib/seo.ts`                           |
+| Canonical URLs                         | Every page. The home page declares its own in `app/page.tsx`.                                                                                            | `buildMetadata()` in `lib/seo.ts`                         |
+| Open Graph and Twitter                 | Title, description, `en_GB` locale, generated 1200x630 share image.                                                                                      | `lib/seo.ts`, `opengraph-image.tsx`, `twitter-image.tsx`  |
+| `sitemap.xml`                          | 38 indexable URLs. Booking, checkout and API are excluded.                                                                                               | `sitemap.ts`                                              |
+| `robots.txt`                           | Live mode allows everything except `/api/` and lists the sitemap.                                                                                        | `robots.ts`                                               |
+| Structured data (JSON-LD)              | `AccountingService` + `WebSite` on every page. `BreadcrumbList` on category and service pages. `Service` on service pages. All built from `lib/site.ts`. | `lib/structured-data.ts`, `components/json-ld.tsx`        |
+| Keep transactional pages out of search | Booking, free-consultation and checkout pages carry `noindex, follow`.                                                                                   | `buildMetadata({ index: false })`                         |
+| Language                               | `lang="en-GB"`, `og:locale en_GB`.                                                                                                                       | `layout.tsx`                                              |
 
 **Verified by a production build:** 38 sitemap URLs, all titles unique and within 60 characters, every service has custom copy, checkout is `noindex`, demo mode sends `noindex` in the meta tag, the header and `robots.txt`.
 
@@ -46,20 +46,20 @@ The demo at `bso-client.vercel.app` must stay hidden until then, so it never com
 One main search intent per page. Do not let two pages target the same phrase (they compete with each other).
 These are starting hypotheses. **Validate each one with Google Search Console and a keyword tool before writing final copy. No search volumes are assumed here.**
 
-| Page | Primary intent | Supporting phrases to cover naturally |
-| --- | --- | --- |
-| Home | accountants in [Spelthorne / Sunbury / Staines] | chartered certified accountants, small business accountant, free consultation |
-| `/services/taxation/vat` | VAT registration and returns accountant | VAT return help, VAT registration threshold, flat rate scheme |
-| `/services/taxation/personal-tax` | Self Assessment accountant | tax return for landlords, directors tax return |
-| `/services/taxation/payroll-cis` | CIS and payroll accountant | CIS returns contractors, RTI submissions |
-| `/services/taxation/mtd` | Making Tax Digital help | MTD for Income Tax, MTD software |
-| `/services/business-advisory/accounting-bookkeeping` | bookkeeping and accounts for small business | year-end accounts, management accounts |
-| `/services/business-advisory/startups` | accountant for startups | startup tax advice, SEIS and EIS |
-| `/services/corporate-services/company-formation` | company formation UK | register a limited company, formation for non-residents |
-| `/services/corporate-services/ir35` | IR35 status advice | off-payroll working rules, contractor tax |
-| `/services/islamic-finance/zakat` | zakat calculation help (UK) | zakat on savings, zakat on business assets, zakat calculator |
-| `/services/global/setting-up-in-the-uk` | set up a company in the UK as an overseas founder | UK bank account for overseas company |
-| `/tools/vat-calculator` | UK VAT calculator | add VAT, remove VAT, VAT rates UK |
+| Page                                                 | Primary intent                                    | Supporting phrases to cover naturally                                         |
+| ---------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Home                                                 | accountants in [Spelthorne / Sunbury / Staines]   | chartered certified accountants, small business accountant, free consultation |
+| `/services/taxation/vat`                             | VAT registration and returns accountant           | VAT return help, VAT registration threshold, flat rate scheme                 |
+| `/services/taxation/personal-tax`                    | Self Assessment accountant                        | tax return for landlords, directors tax return                                |
+| `/services/taxation/payroll-cis`                     | CIS and payroll accountant                        | CIS returns contractors, RTI submissions                                      |
+| `/services/taxation/mtd`                             | Making Tax Digital help                           | MTD for Income Tax, MTD software                                              |
+| `/services/business-advisory/accounting-bookkeeping` | bookkeeping and accounts for small business       | year-end accounts, management accounts                                        |
+| `/services/business-advisory/startups`               | accountant for startups                           | startup tax advice, SEIS and EIS                                              |
+| `/services/corporate-services/company-formation`     | company formation UK                              | register a limited company, formation for non-residents                       |
+| `/services/corporate-services/ir35`                  | IR35 status advice                                | off-payroll working rules, contractor tax                                     |
+| `/services/islamic-finance/zakat`                    | zakat calculation help (UK)                       | zakat on savings, zakat on business assets, zakat calculator                  |
+| `/services/global/setting-up-in-the-uk`              | set up a company in the UK as an overseas founder | UK bank account for overseas company                                          |
+| `/tools/vat-calculator`                              | UK VAT calculator                                 | add VAT, remove VAT, VAT rates UK                                             |
 
 **Opportunity worth testing first:** Islamic Finance and Zakat. It is the firm's differentiator and probably has fewer strong competitors than generic "accountant near me". A zakat calculator tool (like the VAT calculator) would attract links and searches.
 
@@ -128,15 +128,16 @@ The old site has existing rankings, so moving carelessly can lose them.
 
 Google uses Core Web Vitals as a ranking signal (small, but a tie-breaker between similar pages). Targets are already in the project docs: LCP under 2.5 s, CLS under 0.1, INP under 200 ms.
 
-- **The home page and `/services` are fully client components.** That sends more JavaScript than needed and is why they cannot export their own metadata. The better pattern is a server page that renders small client islands for the interactive parts. Doing this is a restructure, so it is listed as an optional next step rather than done silently.
-- Run PageSpeed Insights (mobile) on the home page, one service page and the VAT calculator after the next deploy. Record the scores in the project docs.
+- **The home page is now a server component** (`components/home-page.tsx`). Only the interactive parts are small client components, so the rest of the page ships no JavaScript. Mobile Lighthouse Performance went from 65 to 95 on 15 December 2026, together with serving the hero image through `next/image`. Scores and history are in [`SEO_TOOLS_AND_REPORTS.md`](SEO_TOOLS_AND_REPORTS.md).
+- **`/services` is still a fully client component.** It can be restructured the same way (a server page with small client islands) if its scores need it. It is listed as an optional next step.
+- Run PageSpeed Insights (mobile) on the home page, one service page and the VAT calculator on the live domain after launch (`npm run report:pagespeed -- https://your-site`). Record the scores in `SEO_TOOLS_AND_REPORTS.md`.
 - Real-user data: enable Vercel Speed Insights, or read the Core Web Vitals report in Search Console once there is traffic.
 
 ---
 
 ## 9. Known limitations of the current build
 
-- **Home page has no canonical tag.** It is a client component, so it can only inherit layout metadata, and a layout-level canonical would wrongly apply to other pages. Search engines handle the home page fine without one. It is fixed by the server/client split in section 8.
+- **`/services` has no canonical tag of its own.** It is a client component, so it cannot export metadata, and a layout-level canonical would wrongly apply to other pages. It is fixed by the same server/client split described in section 8. (The home page already has its canonical since the split.)
 - **`sitemap.xml` has no `lastmod` dates.** Google ignores them unless accurate. Add them when a CMS provides real edit dates.
 - **Placeholder content stays noindexed** by design. Do not flip `ALLOW_INDEXING` until the real copy is in.
 
@@ -154,12 +155,12 @@ Google uses Core Web Vitals as a ranking signal (small, but a tie-breaker betwee
 
 ## 11. Measurement
 
-| Tool | Purpose |
-| --- | --- |
-| Google Search Console (Domain property, verified by DNS) | Queries, pages, indexing, Core Web Vitals, sitemap status |
-| Bing Webmaster Tools | Import from Search Console in one click |
-| GA4 or Vercel Analytics | Traffic and conversions (needs the cookie consent decision first) |
-| Google Business Profile insights | Calls, direction requests, profile views |
+| Tool                                                     | Purpose                                                           |
+| -------------------------------------------------------- | ----------------------------------------------------------------- |
+| Google Search Console (Domain property, verified by DNS) | Queries, pages, indexing, Core Web Vitals, sitemap status         |
+| Bing Webmaster Tools                                     | Import from Search Console in one click                           |
+| GA4 or Vercel Analytics                                  | Traffic and conversions (needs the cookie consent decision first) |
+| Google Business Profile insights                         | Calls, direction requests, profile views                          |
 
 **Conversions to track:** free consultation submitted, paid appointment started, contact form submitted, phone link clicked.
 **Monthly KPIs:** impressions and clicks by page group (services, tools, insights), average position for the primary keywords in section 2, number of indexed pages, enquiries from organic search.

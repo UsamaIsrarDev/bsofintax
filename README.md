@@ -6,7 +6,7 @@ A modern, fast and secure replacement for the current BSO Fintax WordPress site,
 | ------------- | --------------------------------------------------------------------- |
 | **Live demo** | https://bso-client.vercel.app                                         |
 | **Status**    | Demo build complete, **awaiting client review and approval**          |
-| **Version**   | 1.2 (14 December 2026)                                                |
+| **Version**   | 1.3 (15 December 2026)                                                |
 | **Next step** | Client approval, then Phase 2 (see [Next steps](#next-steps-phase-2)) |
 | **Full docs** | [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md)      |
 | **SEO plan**  | [`docs/SEO_STRATEGY.md`](docs/SEO_STRATEGY.md)                        |
@@ -30,7 +30,8 @@ A modern, fast and secure replacement for the current BSO Fintax WordPress site,
 - **Contact form.** Enquiries arrive by **real email** and Reply goes straight to the visitor.
 - **Security basics:** secrets kept on the server only, spam trap on the booking and contact forms, input checks, and no card details ever sent to our server.
 - **SEO foundation:** unique titles and descriptions for every page, canonical URLs, Open Graph and Twitter share cards with a generated image, `sitemap.xml` (38 pages), `robots.txt`, structured data (JSON-LD) for the firm, breadcrumbs and services, and permanent redirects from 36 old WordPress URLs to their new pages. Booking and checkout pages are kept out of search. Everything stays hidden until the launch switch is turned on. See [`docs/SEO_STRATEGY.md`](docs/SEO_STRATEGY.md).
-- **Quality checks:** automatic lint, type check, formatting and build on every pull request.
+- **Speed:** the home page is a server component with small interactive islands, and the hero image is served with `next/image`. Mobile Lighthouse Performance went from 65 to 95 (LCP 4.6 s to 2.9 s, TBT 720 ms to 70 ms). Accessibility is 97, Best Practices 100 and SEO 100 in live mode. See [`docs/SEO_TOOLS_AND_REPORTS.md`](docs/SEO_TOOLS_AND_REPORTS.md).
+- **Quality checks:** automatic lint, type check, formatting and build on every pull request, plus a Lighthouse report attached to each pull request (warnings only, it never blocks a merge).
 
 ### Working as a demonstration only
 
@@ -47,7 +48,7 @@ A modern, fast and secure replacement for the current BSO Fintax WordPress site,
 - Insights / blog, Corporation Tax estimator and UK Tax Calendar (planned in the original scope, not in this demo).
 - Privacy policy, terms, cookie consent and accessibility statement.
 - SEO content that needs the client (real address, per-service copy, reviews, Google Business Profile).
-- Automated tests and a measured Lighthouse report.
+- Automated tests (unit and end-to-end).
 - Content management for staff, and a database.
 - The Compliance category page has no service pages under it yet.
 
@@ -151,11 +152,13 @@ Rules: never add `NEXT_PUBLIC_` to a secret, never commit `.env`, and rotate the
 | `src/lib/mail.ts`                                         | Shared, server-only email helpers                                           |
 | `src/lib/booking.ts`, `payment.ts`                        | Booking rules and card helpers                                              |
 | `src/lib/services.ts`, `service-details.ts`, `content.ts` | Typed site content                                                          |
-| `src/components/`                                         | UI components, including `booking/`                                         |
+| `src/lib/seo.ts`, `seo-copy.ts`, `legacy-redirects.ts`    | SEO metadata, page copy and old-URL redirects                               |
+| `src/components/`                                         | UI components, including `booking/`. `home-page.tsx` is a server component  |
+| `scripts/`                                                | SEO audit, PageSpeed Insights and Lighthouse summary scripts                |
 
 ### Deployment
 
-Pushing to `main` deploys to Vercel. Every pull request gets its own preview link, and GitHub Actions must be green (lint, type check, format, build) before merging. Commit messages follow Conventional Commits (checked by commitlint).
+Pushing to `main` deploys to Vercel. Every pull request gets its own preview link, and GitHub Actions must be green (lint, type check, format, build) before merging. A separate Lighthouse workflow attaches speed reports to each pull request. Commit messages follow Conventional Commits (checked by commitlint).
 
 ---
 

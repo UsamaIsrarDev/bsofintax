@@ -1,6 +1,6 @@
 # BSO Fintax — Sample Website
 
-### Project Documentation (v1.2)
+### Project Documentation (v1.3)
 
 |                    |                                                                                                       |
 | ------------------ | ----------------------------------------------------------------------------------------------------- |
@@ -9,7 +9,7 @@
 | **Framework**      | Next.js (App Router) + TypeScript                                                                     |
 | **Hosting**        | Vercel                                                                                                |
 | **Purpose**        | Live demonstration to the client of a modern, fast, secure replacement for the current WordPress site |
-| **Status**         | **Demo build complete — awaiting client review and approval** (14 December 2026)                      |
+| **Status**         | **Demo build complete — awaiting client review and approval** (15 December 2026)                      |
 | **Live demo**      | https://bso-client.vercel.app (hidden from search engines)                                            |
 | **Document owner** | Usama (Jeftrend)                                                                                      |
 
@@ -17,7 +17,7 @@
 
 ---
 
-## Project Status (as of 14 December 2026)
+## Project Status (as of 15 December 2026)
 
 ### Summary
 
@@ -25,21 +25,23 @@ The demo is built, deployed on Vercel and passing CI. It is ready for the client
 
 ### Delivered
 
-| Area                      | Status | Notes                                                                                                    |
-| ------------------------- | ------ | -------------------------------------------------------------------------------------------------------- |
-| Pages                     | Done   | Home, About, Services overview, Contact, Book free consultation, Book an appointment, Checkout           |
-| Services                  | Done   | 6 categories, 27 service pages, statically generated (`generateStaticParams`)                            |
-| Navigation                | Done   | Services, Islamic Finance, Global, Tools, About + booking CTA                                            |
-| VAT calculator            | Done   | Client-side tool with rates, formulas, mistakes and FAQs                                                 |
-| Design                    | Done   | One simple, flat style with a light scroll-in animation                                                  |
-| Free consultation booking | Done   | Validated, honeypot spam trap, real email with `.ics` calendar file                                      |
-| Paid booking + checkout   | Demo   | 15 paid services (plus the free 30-minute booking), 4 meeting modes; test card only (see below)          |
-| Contact form              | Done   | Real email; Reply goes straight to the visitor                                                           |
-| Security basics           | Done   | Secrets server-side only, input validation, header-injection protection, no card data sent to the server |
-| CI / workflow             | Done   | GitHub Actions (lint, typecheck, format, build), Husky, lint-staged, commitlint, Vercel previews         |
-| SEO foundation            | Done   | Titles, descriptions, canonicals, Open Graph, `sitemap.xml`, JSON-LD, noindex on booking pages           |
-| Legacy redirects          | Done   | 36 old WordPress URLs redirect (308) to the new pages; spam URLs are left to 404                         |
-| Demo safeguard            | Done   | `ALLOW_INDEXING` switch: meta `noindex`, `X-Robots-Tag` header and `robots.txt` disallow all until set   |
+| Area                      | Status | Notes                                                                                                              |
+| ------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------ |
+| Pages                     | Done   | Home, About, Services overview, Contact, Book free consultation, Book an appointment, Checkout                     |
+| Services                  | Done   | 6 categories, 27 service pages, statically generated (`generateStaticParams`)                                      |
+| Navigation                | Done   | Services, Islamic Finance, Global, Tools, About + booking CTA                                                      |
+| VAT calculator            | Done   | Client-side tool with rates, formulas, mistakes and FAQs                                                           |
+| Design                    | Done   | One simple, flat style with a light scroll-in animation                                                            |
+| Free consultation booking | Done   | Validated, honeypot spam trap, real email with `.ics` calendar file                                                |
+| Paid booking + checkout   | Demo   | 15 paid services (plus the free 30-minute booking), 4 meeting modes; test card only (see below)                    |
+| Contact form              | Done   | Real email; Reply goes straight to the visitor                                                                     |
+| Security basics           | Done   | Secrets server-side only, input validation, header-injection protection, no card data sent to the server           |
+| CI / workflow             | Done   | GitHub Actions (lint, typecheck, format, build), Husky, lint-staged, commitlint, Vercel previews                   |
+| Performance               | Done   | Home page is a server component with small client islands; hero via `next/image`. Mobile Lighthouse 95             |
+| Reports                   | Done   | `seo:audit`, Lighthouse CI (PR workflow, warnings only), PageSpeed Insights script. See `SEO_TOOLS_AND_REPORTS.md` |
+| SEO foundation            | Done   | Titles, descriptions, canonicals, Open Graph, `sitemap.xml`, JSON-LD, noindex on booking pages                     |
+| Legacy redirects          | Done   | 36 old WordPress URLs redirect (308) to the new pages; spam URLs are left to 404                                   |
+| Demo safeguard            | Done   | `ALLOW_INDEXING` switch: meta `noindex`, `X-Robots-Tag` header and `robots.txt` disallow all until set             |
 
 ### Demonstration-only behaviour (must change for go-live)
 
@@ -54,7 +56,7 @@ The demo is built, deployed on Vercel and passing CI. It is ready for the client
 
 ### Not built (planned in the original scope)
 
-Insights / MDX blog, Corporation Tax estimator, UK Tax Calendar, privacy / terms pages, cookie consent, unit and E2E tests, measured Lighthouse report. The **Compliance** category page exists but has no service pages beneath it yet.
+Insights / MDX blog, Corporation Tax estimator, UK Tax Calendar, privacy / terms pages, cookie consent, unit and E2E tests. Lighthouse is measured (see Section 14.2) but not yet re-tested on the live domain. The **Compliance** category page exists but has no service pages beneath it yet.
 
 ### Open items
 
@@ -277,7 +279,7 @@ One of the explicit objectives is to demonstrate rendering techniques. Each page
 | `/opengraph-image` (+ per-page)            | **Dynamic OG images** (`ImageResponse`)                      | Social sharing polish             | Metadata file conventions                             |
 | `/sitemap.xml`, `/robots.txt`              | **Metadata routes**                                          | SEO                               | Built-in conventions                                  |
 
-**As built:** the service pages (`/services`, `/services/[category]`, `/services/[category]/[slug]`) are statically generated with `generateStaticParams`. Home, About, Contact and the VAT calculator are static with client islands. Booking pages use client components that call the API routes in Section 5. Insights, Corporation Tax and Tax Calendar rows above are **not built yet**.
+**As built:** the service pages (`/services`, `/services/[category]`, `/services/[category]/[slug]`) are statically generated with `generateStaticParams`. Home, About, Contact and the VAT calculator are static with client islands. The home page is a server component (`components/home-page.tsx`) whose interactive parts (`hero-visual`, `stat`, `services-explorer`, `zakat-quick`, `testimonials`) are small client components. `/services` is still one client component. Booking pages use client components that call the API routes in Section 5. Insights, Corporation Tax and Tax Calendar rows above are **not built yet**.
 
 **Honest note on ISR in the sample:** because content is local files, ISR output only changes between deployments. It is configured and documented to prove the pattern; it becomes truly meaningful once a CMS is connected (Phase 2). On-demand revalidation can be shown with a protected `revalidatePath` route if the client wants to see it live — this is an _optional_ extension, not part of the base scope.
 
@@ -720,7 +722,7 @@ _(Dates are placeholders — replace with the real start date.)_
 - Clean, human-readable URLs and a documented redirect map from legacy URLs.
 - **Demo safeguard:** while this is a sample, set `robots: { index: false, follow: false }` and send `X-Robots-Tag: noindex` so the demo doesn't compete with the client's real domain. Remove this only at real launch.
 
-**As built (v1.2).** `lib/seo.ts` holds the `ALLOW_INDEXING` switch and `buildMetadata()`, which sets title, description, canonical, Open Graph and Twitter tags for each page. Copy for the 6 categories and 27 services is in `lib/seo-copy.ts`. `lib/structured-data.ts` builds `AccountingService`, `WebSite`, `BreadcrumbList` and `Service` markup from `lib/site.ts`, rendered by `components/json-ld.tsx`. `sitemap.ts` lists 38 indexable URLs. Booking, free-consultation and checkout pages are `noindex`. `FAQPage` markup is deliberately not used and review markup waits for real reviews. Legacy URLs are redirected from `lib/legacy-redirects.ts` (see ADR-013). Still open: a canonical tag for the home page and `/services` (both client components), and the launch checklist in [`SEO_STRATEGY.md`](SEO_STRATEGY.md).
+**As built (v1.2).** `lib/seo.ts` holds the `ALLOW_INDEXING` switch and `buildMetadata()`, which sets title, description, canonical, Open Graph and Twitter tags for each page. Copy for the 6 categories and 27 services is in `lib/seo-copy.ts`. `lib/structured-data.ts` builds `AccountingService`, `WebSite`, `BreadcrumbList` and `Service` markup from `lib/site.ts`, rendered by `components/json-ld.tsx`. `sitemap.ts` lists 38 indexable URLs. Booking, free-consultation and checkout pages are `noindex`. `FAQPage` markup is deliberately not used and review markup waits for real reviews. Legacy URLs are redirected from `lib/legacy-redirects.ts` (see ADR-013). The home page declares its own canonical in `app/page.tsx`. Still open: a canonical tag for `/services` (a client component) and the launch checklist in [`SEO_STRATEGY.md`](SEO_STRATEGY.md).
 
 ### 14.2 Performance
 
@@ -730,6 +732,8 @@ _(Dates are placeholders — replace with the real start date.)_
 - Dynamic-import heavy client widgets below the fold.
 - Avoid third-party scripts in the demo.
 - Budget: initial JS per route kept small; track with bundle analyzer.
+
+**As built (v1.3).** The hero image is served with `next/image` (`priority`, responsive `sizes`, AVIF/WebP, Unsplash allowed in `next.config.ts`). The home page is a server component, so only the small interactive parts ship JavaScript. Measured on 15 December 2026 (mobile, home page): Performance 65 to 95, LCP 4.6 s to 2.9 s, TBT 720 ms to 70 ms; Accessibility 97, Best Practices 100, SEO 100 in live mode. The Vercel demo scores 93 for Performance, and its SEO 69 is only the intentional `noindex`. Reports: `npm run report:lighthouse` and `npm run report:pagespeed`, plus a Lighthouse workflow on pull requests (warnings only). Details and history are in [`SEO_TOOLS_AND_REPORTS.md`](SEO_TOOLS_AND_REPORTS.md). Still open: touch targets that are too small (Accessibility 97), and re-testing on the live domain. `/services` is still a client component.
 
 ### 14.3 Accessibility (WCAG 2.2 AA)
 
@@ -913,11 +917,12 @@ Estimates are in **working days for one full-stack developer**. They are indicat
 
 ## 22. Change Log
 
-| Version | Date             | Author | Notes                                                                                                                                                                                                                                                                                           |
-| ------- | ---------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1.0     | _fill on commit_ | Usama  | Initial documentation: scope, architecture, rendering strategy, modules, standards                                                                                                                                                                                                              |
-| 1.1     | 9 Dec 2026       | Usama  | Added Project Status. Documented as-built stack, routes and server side (email API routes, shared `lib/mail.ts`). Test checkout behaviour. Environment variables and secret-handling rules. ADR-009 to ADR-011. Phase 2 work packages with time estimates and cost template. Fixed CI typecheck |
-| 1.2     | 14 Dec 2026      | Usama  | Built the SEO foundation: metadata helper, `ALLOW_INDEXING` launch switch, titles and descriptions, canonicals, Open Graph images, `sitemap.xml`, JSON-LD, noindex on booking pages. Added `SEO_STRATEGY.md`. Legacy redirect map. ADR-012 and ADR-013. Status, routes and env tables updated   |
+| Version | Date             | Author | Notes                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------- | ---------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.0     | _fill on commit_ | Usama  | Initial documentation: scope, architecture, rendering strategy, modules, standards                                                                                                                                                                                                                                                                                                          |
+| 1.1     | 9 Dec 2026       | Usama  | Added Project Status. Documented as-built stack, routes and server side (email API routes, shared `lib/mail.ts`). Test checkout behaviour. Environment variables and secret-handling rules. ADR-009 to ADR-011. Phase 2 work packages with time estimates and cost template. Fixed CI typecheck                                                                                             |
+| 1.2     | 14 Dec 2026      | Usama  | Built the SEO foundation: metadata helper, `ALLOW_INDEXING` launch switch, titles and descriptions, canonicals, Open Graph images, `sitemap.xml`, JSON-LD, noindex on booking pages. Added `SEO_STRATEGY.md`. Legacy redirect map. ADR-012 and ADR-013. Status, routes and env tables updated                                                                                               |
+| 1.3     | 15 Dec 2026      | Usama  | Performance and reports. Hero served with `next/image`; home page made a server component with small client islands (mobile Lighthouse 65 to 95). Added Lighthouse CI, PageSpeed Insights and summary scripts, a Lighthouse PR workflow and `SEO_TOOLS_AND_REPORTS.md`. Added `SEO_REPORT.md` and the SEO audit script. Home page canonical added. Status, Section 3 and Section 14 updated |
 
 ---
 

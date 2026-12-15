@@ -13,16 +13,16 @@
 
 Passing these checks means the site is _ready to be ranked_. It does not mean it _will_ rank. Ranking also depends on real content, local signals (Google Business Profile, reviews) and links, which no code test can measure. Those are in section 5.
 
-| Area                                | As uploaded                       | With the 3 fixes             |
-| ----------------------------------- | --------------------------------- | ---------------------------- |
-| Crawling and indexing control       | Pass, except home canonical       | Pass                         |
-| Titles, descriptions, headings      | Pass                              | Pass                         |
-| Social sharing images               | **Fail** (1 of 38 pages)          | Pass (38 of 38)              |
-| Structured data (JSON-LD)           | Pass                              | Pass                         |
-| Old-site redirects                  | **Not applied**                   | Pass (36 URLs, one hop each) |
-| Demo protection (site stays hidden) | Pass                              | Pass                         |
-| Content depth and duplication       | Pass, with notes                  | Pass, with notes             |
-| Speed and Core Web Vitals           | Not measured here (see section 6) | Not measured here            |
+| Area                                | As uploaded                       | With the 3 fixes              |
+| ----------------------------------- | --------------------------------- | ----------------------------- |
+| Crawling and indexing control       | Pass, except home canonical       | Pass                          |
+| Titles, descriptions, headings      | Pass                              | Pass                          |
+| Social sharing images               | **Fail** (1 of 38 pages)          | Pass (38 of 38)               |
+| Structured data (JSON-LD)           | Pass                              | Pass                          |
+| Old-site redirects                  | **Not applied**                   | Pass (36 URLs, one hop each)  |
+| Demo protection (site stays hidden) | Pass                              | Pass                          |
+| Content depth and duplication       | Pass, with notes                  | Pass, with notes              |
+| Speed and Core Web Vitals           | Not measured here (see section 6) | Measured later, see section 6 |
 
 ## 2. What failed, and the fix
 
@@ -79,8 +79,8 @@ These three are all fixed in `seo-fixes.zip`.
 
 ## 6. Other improvements, in priority order
 
-1. **Hero images.** The home hero uses Unsplash photos as CSS background images. Search engines cannot index them as images, they come from a third-party server, and they are likely the largest-content element on the page (affects Largest Contentful Paint). Prefer `next/image` with local files and `priority` on the first one.
-2. **Not measured here: speed and Core Web Vitals.** I cannot run Lighthouse in my environment, and I tested on the development server. Run Lighthouse on a production build (section 7) before launch. Target 90 or above for Performance and SEO on mobile.
+1. **Hero images.** The home hero uses Unsplash photos as CSS background images. Search engines cannot index them as images, they come from a third-party server, and they are likely the largest-content element on the page (affects Largest Contentful Paint). Prefer `next/image` with local files and `priority` on the first one. _Update, 15 December 2026: done. The hero is now served with `next/image` (priority, responsive sizes, AVIF/WebP). The photos still come from Unsplash, so local files remain a nice-to-have._
+2. **Not measured here: speed and Core Web Vitals.** I cannot run Lighthouse in my environment, and I tested on the development server. Run Lighthouse on a production build (section 7) before launch. Target 90 or above for Performance and SEO on mobile. _Update, 15 December 2026: measured. Home page mobile Performance is 95 on a local production build and 93 on the Vercel demo, with SEO at 100 in live mode. Results and how to re-run them are in [`SEO_TOOLS_AND_REPORTS.md`](SEO_TOOLS_AND_REPORTS.md)._
 3. **Trailing-slash duplicates.** `/about` and `/about/` both load because of `skipTrailingSlashRedirect`. This is safe because every page has a canonical, but check in Search Console after launch that Google picks the version without the slash.
 4. **Insights blog.** Not built yet. It is the main way to grow traffic beyond the service pages.
 5. **Unknown service URLs return 200, not 404 (production build only).** With Cache Components these pages are streamed, so a made-up address such as `/services/taxation/not-real` answers 200, and Next.js adds `noindex` to the page. Google will not index it, so this is harmless for SEO, and the audit accepts either answer. Unknown URLs elsewhere (such as the old spam pages) return a real 404. The usual fix, `dynamicParams = false`, is not allowed with Cache Components.
