@@ -459,7 +459,7 @@ function RunningStep(props: Props) {
   );
 }
 
-/** Same order as `steps` in app/page.tsx. */
+/** Same order as `steps` in components/home-page.tsx. */
 export const howWeWorkIllustrations: Illustration[] = [ReviewStep, PlanStep, RunningStep];
 
 /* ------------------------------------------------------------------ */
