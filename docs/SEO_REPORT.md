@@ -3,7 +3,7 @@
 |            |                                                                                                                                                                                                                                                                         |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Date**   | 15 December 2026                                                                                                                                                                                                                                                        |
-| **Tested** | `bsofintax` (the project), then the same project with three fixes applied                                                                                                                                                                             |
+| **Tested** | `bsofintax_1.zip` (the project as uploaded), then the same project with three fixes applied                                                                                                                                                                             |
 | **Method** | Ran the site locally and crawled every page in `sitemap.xml` (38 pages) plus the booking pages, the 404 page, `robots.txt`, share images and 3 sample old URLs. Run once in demo mode and once in live mode (`ALLOW_INDEXING=true`, domain `https://www.bso-ft.co.uk`). |
 | **Tool**   | `bso-client/scripts/seo-audit.mjs` (`npm run seo:audit`). You can re-run it any time.                                                                                                                                                                                   |
 
@@ -83,7 +83,8 @@ These three are all fixed in `seo-fixes.zip`.
 2. **Not measured here: speed and Core Web Vitals.** I cannot run Lighthouse in my environment, and I tested on the development server. Run Lighthouse on a production build (section 7) before launch. Target 90 or above for Performance and SEO on mobile.
 3. **Trailing-slash duplicates.** `/about` and `/about/` both load because of `skipTrailingSlashRedirect`. This is safe because every page has a canonical, but check in Search Console after launch that Google picks the version without the slash.
 4. **Insights blog.** Not built yet. It is the main way to grow traffic beyond the service pages.
-5. **Image URL check in production.** In development the home page share-image URL uses `localhost`. On a production build with `NEXT_PUBLIC_SITE_URL` set it should use the real domain. Confirm with the checks in section 7.
+5. **Unknown service URLs return 200, not 404 (production build only).** With Cache Components these pages are streamed, so a made-up address such as `/services/taxation/not-real` answers 200, and Next.js adds `noindex` to the page. Google will not index it, so this is harmless for SEO, and the audit accepts either answer. Unknown URLs elsewhere (such as the old spam pages) return a real 404. The usual fix, `dynamicParams = false`, is not allowed with Cache Components.
+6. **Share-image URLs in production: confirmed.** On a production build the share image URL uses the real domain (for example `https://www.bso-ft.co.uk/opengraph-image`). In development it shows `localhost`, which is expected.
 
 ## 7. How to test it yourself
 
@@ -101,7 +102,7 @@ In a second terminal:
 npm run seo:audit
 ```
 
-You want `314 of 314 checks passed` (the number grows if you add pages). Any `FAIL` line names the page and the problem. You can also point it at a deployed site: `npm run seo:audit -- https://your-preview-url`. Note that a Vercel preview is in demo mode, so it correctly reports that crawling is blocked.
+You want `315 of 315 checks passed` (the number grows if you add pages). Any `FAIL` line names the page and the problem. You can also point it at a deployed site: `npm run seo:audit -- https://your-preview-url`. Note that a Vercel preview is in demo mode, so it correctly reports that crawling is blocked.
 
 ### B. By hand with the browser
 
